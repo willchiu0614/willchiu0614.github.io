@@ -74,6 +74,33 @@ test('calculator entry fields have no placeholder hints or introductory heading'
     assert.ok(!/nameInput\.placeholder\s*=|priceInput\.placeholder\s*=/.test(html));
 });
 
+test('refund flow panel is explicitly for cash refunds, not credit card refunds', () => {
+    const flow = html.match(/<section class="card refund-tab-panel" id="refund-flow-panel"[\s\S]*?<\/section>/);
+
+    assert.ok(flow, 'refund flow panel should exist');
+    assert.ok(flow[0].includes('現金退稅流程'));
+    assert.ok(flow[0].includes('非信用卡退款流程'));
+    assert.ok(flow[0].includes('Cash Japan'));
+    assert.ok(flow[0].includes('Cash at Airport'));
+    assert.ok(!flow[0].includes('官方公開方式列有信用卡'));
+});
+
+test('UNIQLO and GU self-checkout tax-free registration notes stay with their store list', () => {
+    const taxFreePlatform = html.match(/<details class="refund-platform">([\s\S]*?)<\/details>/);
+
+    assert.ok(taxFreePlatform, 'J-TaxRefund platform should exist');
+    assert.ok(taxFreePlatform[1].includes('refund-store-self-checkout-note'));
+    assert.ok(taxFreePlatform[1].includes('自助結帳'));
+    assert.ok(taxFreePlatform[1].includes('UNIQLO'));
+    assert.ok(taxFreePlatform[1].includes('GU'));
+    assert.ok(taxFreePlatform[1].includes('結帳後持護照到旁邊免稅機掃描'));
+    assert.ok(taxFreePlatform[1].includes('通常會有店員引導至櫃檯完成手續'));
+    assert.ok(taxFreePlatform[1].includes('退稅款非當場退還'));
+    assert.ok(taxFreePlatform[1].includes('海關確認後'));
+    assert.ok(/href="https:\/\/www\.uniqlo\.com\/jp\/ja\/special-feature\/tax-free"/.test(taxFreePlatform[1]));
+    assert.ok(/href="https:\/\/faq\.gu-global\.com\/articles\/Knowledge\/100015805\/"/.test(taxFreePlatform[1]));
+});
+
 test('stores with coupons open locally saved coupon images in a dialog', () => {
     const expectedCoupons = new Map([
         ['Bic Camera', 'bic-camera'],

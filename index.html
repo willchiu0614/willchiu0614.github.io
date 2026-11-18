@@ -2402,6 +2402,22 @@
       line-height: 1.5;
     }
 
+    .refund-store-self-checkout-note {
+      grid-column: 1 / -1;
+      margin: .15rem 0 0;
+      padding: .55rem .65rem;
+      border-left: 3px solid #fb923c;
+      border-radius: 4px;
+      background: rgba(251, 146, 60, .08);
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.5;
+    }
+
+    .refund-store-self-checkout-note strong {
+      color: var(--text);
+    }
+
     .refund-intro {
       color: var(--muted);
       font-size: .78rem;
@@ -2615,8 +2631,8 @@
       border-top: 1px solid var(--border);
     }
 
-    .refund-rate-settings > summary,
-    .refund-result-details > summary {
+    .refund-rate-settings>summary,
+    .refund-result-details>summary {
       min-height: 36px;
       display: flex;
       align-items: center;
@@ -2629,13 +2645,13 @@
       list-style: none;
     }
 
-    .refund-rate-settings > summary::-webkit-details-marker,
-    .refund-result-details > summary::-webkit-details-marker {
+    .refund-rate-settings>summary::-webkit-details-marker,
+    .refund-result-details>summary::-webkit-details-marker {
       display: none;
     }
 
-    .refund-rate-settings > summary::after,
-    .refund-result-details > summary::after {
+    .refund-rate-settings>summary::after,
+    .refund-result-details>summary::after {
       flex: 0 0 auto;
       content: '+';
       color: #fb923c;
@@ -2643,8 +2659,8 @@
       font-weight: 700;
     }
 
-    .refund-rate-settings[open] > summary::after,
-    .refund-result-details[open] > summary::after {
+    .refund-rate-settings[open]>summary::after,
+    .refund-result-details[open]>summary::after {
       content: '−';
     }
 
@@ -2771,7 +2787,7 @@
       font-weight: 700;
     }
 
-    .refund-item-estimate[open] > .refund-item-estimate-toggle::after {
+    .refund-item-estimate[open]>.refund-item-estimate-toggle::after {
       content: '−';
     }
 
@@ -2998,198 +3014,198 @@
       line-height: 1.4;
     }
 
-      .refund-field {
-        display: flex;
-        flex-direction: column;
+    .refund-field {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+      min-width: 0;
+    }
+
+    .refund-field[hidden] {
+      display: none !important;
+    }
+
+    .refund-field label {
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .refund-field input,
+    .refund-field select {
+      width: 100%;
+      min-width: 0;
+      padding: .55rem .65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card2);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .refund-field input:focus-visible,
+    .refund-field select:focus-visible,
+    .refund-rate-row button:focus-visible {
+      outline: 2px solid #fb923c;
+      outline-offset: 2px;
+    }
+
+    .refund-field small,
+    .refund-calc-note,
+    .refund-rate-status {
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.45;
+    }
+
+    .refund-rate-row {
+      display: flex;
+      gap: .4rem;
+    }
+
+    .refund-rate-row button {
+      flex: 0 0 auto;
+      padding: .45rem .6rem;
+      border: 1px solid rgba(249, 115, 22, .45);
+      border-radius: 6px;
+      background: transparent;
+      color: #fb923c;
+      font: inherit;
+      font-size: .75rem;
+      cursor: pointer;
+    }
+
+    .refund-rate-status {
+      margin-top: .35rem;
+    }
+
+    .refund-calc-result {
+      margin-top: .9rem;
+      padding-top: .8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .refund-result-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .25rem .7rem;
+      color: #fb923c;
+    }
+
+    .refund-result-main strong {
+      font-size: 1.25rem;
+    }
+
+    .refund-result-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .4rem .8rem;
+      margin: .65rem 0 0;
+      font-size: .76rem;
+    }
+
+    .refund-result-breakdown div {
+      min-width: 0;
+    }
+
+    .refund-result-breakdown dt {
+      color: var(--muted);
+    }
+
+    .refund-result-breakdown dd {
+      margin: .12rem 0 0;
+      font-weight: 700;
+    }
+
+    .refund-calc-message {
+      margin-top: .55rem;
+      color: var(--muted);
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+
+    .refund-formula {
+      margin-top: .7rem;
+      padding-top: .65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .refund-formula-title {
+      color: #fb923c;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .refund-formula-steps {
+      display: grid;
+      gap: .22rem;
+      margin: .35rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.5;
+    }
+
+    .refund-formula-steps li {
+      padding-left: .1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .refund-calc-note {
+      margin-top: .75rem;
+    }
+
+    @media (max-width: 520px) {
+
+      .refund-panel-body,
+      .refund-calc-body {
+        padding: .7rem;
+      }
+
+      .refund-calc-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .6rem;
+      }
+
+      .refund-rate-settings-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .6rem;
+      }
+
+      .refund-item-row {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) 3rem;
         gap: .3rem;
-        min-width: 0;
+        padding: .4rem;
       }
 
-      .refund-field[hidden] {
-        display: none !important;
+      .refund-item-row .refund-field label {
+        font-size: .66rem;
       }
 
-      .refund-field label {
-        font-size: .78rem;
-        font-weight: 700;
+      .refund-calc-fields .refund-field input,
+      .refund-calc-fields .refund-field select {
+        font-size: 16px;
       }
 
-      .refund-field input,
-      .refund-field select {
-        width: 100%;
-        min-width: 0;
-        padding: .55rem .65rem;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        background: var(--card2);
-        color: var(--text);
-        font: inherit;
+      .refund-item-row .refund-field input,
+      .refund-item-row .refund-field select {
+        padding: .42rem .32rem;
+        font-size: 16px;
       }
 
-      .refund-field input:focus-visible,
-      .refund-field select:focus-visible,
-      .refund-rate-row button:focus-visible {
-        outline: 2px solid #fb923c;
-        outline-offset: 2px;
-      }
-
-      .refund-field small,
-      .refund-calc-note,
-      .refund-rate-status {
-        color: var(--muted);
-        font-size: .72rem;
-        line-height: 1.45;
-      }
-
-      .refund-rate-row {
-        display: flex;
-        gap: .4rem;
-      }
-
-      .refund-rate-row button {
-        flex: 0 0 auto;
-        padding: .45rem .6rem;
-        border: 1px solid rgba(249, 115, 22, .45);
-        border-radius: 6px;
-        background: transparent;
-        color: #fb923c;
-        font: inherit;
-        font-size: .75rem;
-        cursor: pointer;
-      }
-
-      .refund-rate-status {
-        margin-top: .35rem;
-      }
-
-      .refund-calc-result {
-        margin-top: .9rem;
-        padding-top: .8rem;
-        border-top: 1px solid var(--border);
-      }
-
-      .refund-result-main {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: .25rem .7rem;
-        color: #fb923c;
-      }
-
-      .refund-result-main strong {
-        font-size: 1.25rem;
+      .refund-json-dialog textarea {
+        font-size: 16px;
       }
 
       .refund-result-breakdown {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: .4rem .8rem;
-        margin: .65rem 0 0;
-        font-size: .76rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+    }
 
-      .refund-result-breakdown div {
-        min-width: 0;
-      }
-
-      .refund-result-breakdown dt {
-        color: var(--muted);
-      }
-
-      .refund-result-breakdown dd {
-        margin: .12rem 0 0;
-        font-weight: 700;
-      }
-
-      .refund-calc-message {
-        margin-top: .55rem;
-        color: var(--muted);
-        font-size: .76rem;
-        line-height: 1.5;
-      }
-
-      .refund-formula {
-        margin-top: .7rem;
-        padding-top: .65rem;
-        border-top: 1px solid var(--border);
-      }
-
-      .refund-formula-title {
-        color: #fb923c;
-        font-size: .75rem;
-        font-weight: 700;
-      }
-
-      .refund-formula-steps {
-        display: grid;
-        gap: .22rem;
-        margin: .35rem 0 0;
-        padding-left: 1.15rem;
-        color: var(--muted);
-        font-size: .72rem;
-        line-height: 1.5;
-      }
-
-      .refund-formula-steps li {
-        padding-left: .1rem;
-        overflow-wrap: anywhere;
-      }
-
-      .refund-calc-note {
-        margin-top: .75rem;
-      }
-
-      @media (max-width: 520px) {
-
-        .refund-panel-body,
-        .refund-calc-body {
-          padding: .7rem;
-        }
-
-        .refund-calc-fields {
-          grid-template-columns: minmax(0, 1fr);
-          gap: .6rem;
-        }
-
-        .refund-rate-settings-fields {
-          grid-template-columns: minmax(0, 1fr);
-          gap: .6rem;
-        }
-
-        .refund-item-row {
-          grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) 3rem;
-          gap: .3rem;
-          padding: .4rem;
-        }
-
-        .refund-item-row .refund-field label {
-          font-size: .66rem;
-        }
-
-        .refund-calc-fields .refund-field input,
-        .refund-calc-fields .refund-field select {
-          font-size: 16px;
-        }
-
-        .refund-item-row .refund-field input,
-        .refund-item-row .refund-field select {
-          padding: .42rem .32rem;
-          font-size: 16px;
-        }
-
-        .refund-json-dialog textarea {
-          font-size: 16px;
-        }
-
-        .refund-result-breakdown {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      .tabs a.tab {
-        color: inherit;
-        text-decoration: none
-      }
+    .tabs a.tab {
+      color: inherit;
+      text-decoration: none
+    }
   </style>
 </head>
 
@@ -4545,18 +4561,32 @@
                       <dd class="refund-store-groups">
                         <div class="refund-store-group"><strong>電器／3C</strong>
                           <ul>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="Bic Camera" data-coupon-image="./assets/coupons/bic-camera.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">Bic Camera</button></li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="山田電機 LABI" data-coupon-image="./assets/coupons/yamada-denki.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">山田電機 LABI</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="Bic Camera"
+                                data-coupon-image="./assets/coupons/bic-camera.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">Bic Camera</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="山田電機 LABI"
+                                data-coupon-image="./assets/coupons/yamada-denki.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">山田電機 LABI</button></li>
                           </ul>
                         </div>
                         <div class="refund-store-group"><strong>藥妝／美妝</strong>
                           <ul>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="鶴羽藥妝" data-coupon-image="./assets/coupons/tsuruha-drug.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">鶴羽藥妝</button></li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="松本清" data-coupon-image="./assets/coupons/matsumoto-kiyoshi.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">松本清</button></li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="Cocokara Fine" data-coupon-image="./assets/coupons/cocokara-fine.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">Cocokara Fine</button></li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="札幌藥妝" data-coupon-image="./assets/coupons/sapporo-drug.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">札幌藥妝</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="鶴羽藥妝"
+                                data-coupon-image="./assets/coupons/tsuruha-drug.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">鶴羽藥妝</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="松本清"
+                                data-coupon-image="./assets/coupons/matsumoto-kiyoshi.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">松本清</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="Cocokara Fine"
+                                data-coupon-image="./assets/coupons/cocokara-fine.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">Cocokara Fine</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="札幌藥妝"
+                                data-coupon-image="./assets/coupons/sapporo-drug.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">札幌藥妝</button></li>
                             <li>大國藥妝</li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="SUNDRUG" data-coupon-image="./assets/coupons/sundrug.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">SUNDRUG</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="SUNDRUG"
+                                data-coupon-image="./assets/coupons/sundrug.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">SUNDRUG</button></li>
                           </ul>
                         </div>
                         <div class="refund-store-group"><strong>服飾／運動</strong>
@@ -4568,7 +4598,9 @@
                         </div>
                         <div class="refund-store-group"><strong>生活雜貨／綜合量販</strong>
                           <ul>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="唐吉訶德" data-coupon-image="./assets/coupons/don-quijote.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">唐吉訶德</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="唐吉訶德"
+                                data-coupon-image="./assets/coupons/don-quijote.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">唐吉訶德</button></li>
                             <li>多慶屋</li>
                           </ul>
                         </div>
@@ -4577,6 +4609,12 @@
                             <li>駿河屋（部分分店）</li>
                           </ul>
                         </div>
+                        <p class="refund-store-self-checkout-note"><strong>UNIQLO／GU
+                            自助結帳：</strong>結帳後持護照到旁邊免稅機掃描，通常會有店員引導至櫃檯完成手續。退稅款非當場退還，須經出境海關確認後退回。<br>官方說明：<a
+                            href="https://www.uniqlo.com/jp/ja/special-feature/tax-free" target="_blank"
+                            rel="noopener noreferrer">UNIQLO</a>、<a
+                            href="https://faq.gu-global.com/articles/Knowledge/100015805/" target="_blank"
+                            rel="noopener noreferrer">GU</a></p>
                       </dd>
                     </div>
                     <div class="refund-payment-row">
@@ -4606,8 +4644,12 @@
                         <div class="refund-store-group"><strong>藥妝／美妝</strong>
                           <ul>
                             <li>FANCL</li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="KoKuMiN" data-coupon-image="./assets/coupons/kokumin.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">KoKuMiN</button></li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="COSMOS*" data-coupon-image="./assets/coupons/cosmos.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">COSMOS*</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="KoKuMiN"
+                                data-coupon-image="./assets/coupons/kokumin.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">KoKuMiN</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="COSMOS*"
+                                data-coupon-image="./assets/coupons/cosmos.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">COSMOS*</button></li>
                           </ul>
                         </div>
                         <div class="refund-store-group"><strong>服飾／運動</strong>
@@ -4654,19 +4696,29 @@
                         <div class="refund-store-group"><strong>電器／3C</strong>
                           <ul>
                             <li>Yodobashi Camera</li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="LAOX（合作門市）" data-coupon-image="./assets/coupons/laox.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">LAOX（合作門市）</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="LAOX（合作門市）"
+                                data-coupon-image="./assets/coupons/laox.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">LAOX（合作門市）</button></li>
                           </ul>
                         </div>
                         <div class="refund-store-group"><strong>藥妝／美妝</strong>
                           <ul>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="Sugi 藥局" data-coupon-image="./assets/coupons/sugi-pharmacy.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">Sugi 藥局</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="Sugi 藥局"
+                                data-coupon-image="./assets/coupons/sugi-pharmacy.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">Sugi 藥局</button></li>
                           </ul>
                         </div>
                         <div class="refund-store-group"><strong>百貨／精品</strong>
                           <ul>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="大丸京都店" data-coupon-image="./assets/coupons/daimaru.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">大丸京都店</button></li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="大丸梅田店" data-coupon-image="./assets/coupons/daimaru.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">大丸梅田店</button></li>
-                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="大丸心齋橋店" data-coupon-image="./assets/coupons/daimaru.png" aria-haspopup="dialog" aria-controls="refund-coupon-dialog">大丸心齋橋店</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="大丸京都店"
+                                data-coupon-image="./assets/coupons/daimaru.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">大丸京都店</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="大丸梅田店"
+                                data-coupon-image="./assets/coupons/daimaru.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">大丸梅田店</button></li>
+                            <li><button class="refund-store-coupon-link" type="button" data-coupon-store="大丸心齋橋店"
+                                data-coupon-image="./assets/coupons/daimaru.png" aria-haspopup="dialog"
+                                aria-controls="refund-coupon-dialog">大丸心齋橋店</button></li>
                             <li>阪急梅田本店</li>
                             <li>阪神梅田本店</li>
                           </ul>
@@ -4727,9 +4779,9 @@
         <section class="card refund-tab-panel" id="refund-flow-panel" role="tabpanel" aria-labelledby="refund-flow-tab"
           tabindex="0" hidden>
           <div class="day-header">
-            <div class="day-tag" style="background:rgba(249,115,22,.15);color:#fb923c">流程對照</div>
-            <h2 class="day-title">J-TaxRefund／JPrefund</h2>
-            <p class="day-sub">分清帳號設定、每筆購買登記與出境海關確認。</p>
+            <div class="day-tag" style="background:rgba(249,115,22,.15);color:#fb923c">現金退款</div>
+            <h2 class="day-title">現金退稅流程</h2>
+            <p class="day-sub">本頁說明選擇現金兌付時的流程，非信用卡退款流程；各平台是否提供現金，依該筆交易確認。</p>
           </div>
           <div class="refund-calc-body">
             <div class="refund-flow-table-wrap">
@@ -4762,8 +4814,8 @@
                   </tr>
                   <tr>
                     <th scope="row">退款</th>
-                    <td>依已設定方式退款。官方公開方式列有信用卡、銀行匯款及 QR 支付；是否能領 Cash Japan 現金，須確認該筆交易有現金選項。</td>
-                    <td>依已設定方式退款；選 Cash at Airport 且該筆／機場支援時，至現金退款機領日圓。</td>
+                    <td>該筆交易提供 Cash Japan／機場現金選項時，依指示至指定現金機領日圓；信用卡等其他退款方式不屬本流程。</td>
+                    <td>選擇「Cash at Airport」，且該筆交易與機場支援時，至現金退款機領日圓。</td>
                   </tr>
                 </tbody>
               </table>
@@ -4830,7 +4882,8 @@
                   <div class="refund-field">
                     <label for="cash-calc-fx">匯率（1 日圓＝台幣）</label>
                     <div class="refund-rate-row">
-                      <input id="cash-calc-fx" type="number" min="0.0001" step="0.00001" inputmode="decimal" value="0.22">
+                      <input id="cash-calc-fx" type="number" min="0.0001" step="0.00001" inputmode="decimal"
+                        value="0.22">
                       <button id="cash-calc-fx-refresh" type="button">更新匯率</button>
                     </div>
                     <div class="refund-rate-status" id="cash-calc-fx-status" aria-live="polite">預設估算匯率，可手動修改。</div>
