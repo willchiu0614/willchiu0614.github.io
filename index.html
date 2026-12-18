@@ -235,31 +235,52 @@
             font-weight: 700
         }
 
-        .summary {
-            display: grid;
-            grid-template-columns: 1fr;
+        .stay {
+            display: flex;
+            gap: 14px;
+            align-items: center;
             background: var(--panel);
             border: 1px solid var(--line);
             border-radius: 12px;
-            overflow: hidden;
+            padding: 14px 16px;
             margin-bottom: 14px
         }
 
-        .summary>div {
-            padding: 13px 16px;
+        .stay-main {
+            flex: 1;
             min-width: 0
         }
 
-        .summary .k {
+        .stay .k {
             font-size: .78rem;
             font-weight: 700;
             color: var(--accent);
             letter-spacing: .06em
         }
 
-        .summary .v {
+        .stay-name {
             font-weight: 900;
+            font-size: 1.02rem;
             margin-top: 2px
+        }
+
+        .stay-detail {
+            color: var(--muted);
+            font-size: .9rem;
+            margin-top: 2px
+        }
+
+        .stay-note {
+            color: var(--warn);
+            font-size: .85rem;
+            margin-top: 4px
+        }
+
+        .stay .navlink {
+            flex: 0 0 auto;
+            padding: 8px 16px;
+            min-height: 38px;
+            font-size: .9rem
         }
 
         .timeline {
@@ -623,26 +644,40 @@
                 display: none
             }
 
-            .summary {
+            .stay {
                 margin-bottom: 10px;
-                border-radius: 10px
+                border-radius: 10px;
+                padding: 11px 12px;
+                gap: 10px
             }
 
-            .summary>div {
-                display: flex;
-                align-items: baseline;
-                gap: 10px;
-                padding: 10px 12px
+            .stay .k {
+                font-size: .76rem
             }
 
-            .summary .k {
-                flex: 0 0 auto;
+            .stay-name {
+                font-size: .96rem;
+                line-height: 1.45
+            }
+
+            .stay-detail {
+                font-size: .84rem;
+                line-height: 1.5
+            }
+
+            .stay-note {
                 font-size: .8rem
             }
 
-            .summary .v {
-                margin-top: 0;
-                font-size: .95rem
+            .stay .navlink {
+                color: var(--accent);
+                border-color: rgba(56, 189, 248, .5);
+                background: var(--accent-soft);
+                border-radius: 999px;
+                padding: 6px 13px;
+                min-height: 34px;
+                font-size: .84rem;
+                font-weight: 700
             }
 
             .timeline {
@@ -824,9 +859,11 @@
             </article>
 
             <article class="card">
-                <h3>雪梨 A 住宿</h3>
+                <h3>Sydney Central YHA（雪梨中央 YHA）</h3>
                 <p class="meta">Agoda 訂房・12/24 入住 → 12/26 退房（2 晚）</p>
                 <dl class="kv">
+                    <dt>地址</dt>
+                    <dd>11 Rawson Place, Sydney NSW 2000（Central 車站對面）</dd>
                     <dt>房型</dt>
                     <dd>1 間房（大床／4 張單人床・有衛浴）</dd>
                     <dt>設備</dt>
@@ -836,12 +873,17 @@
                     <dt>取消</dt>
                     <dd>不可退款</dd>
                 </dl>
+                <div class="navs"><a class="navlink" target="_blank" rel="noopener"
+                        href="https://www.google.com/maps/dir/?api=1&amp;destination=Sydney%20Central%20YHA%2C%2011%20Rawson%20Place%2C%20Sydney%20NSW%202000">導航到
+                        Sydney Central YHA ↗</a></div>
             </article>
 
             <article class="card">
                 <h3>墨爾本住宿・Werribee 的房源</h3>
                 <p class="meta">Airbnb・12/26 入住 → 12/30 退房（4 晚）・6 人</p>
                 <dl class="kv">
+                    <dt>地址</dt>
+                    <dd>28 Jellicoe St, Werribee VIC 3030</dd>
                     <dt>設備</dt>
                     <dd>有廚房（依行程表註記）</dd>
                     <dt>金額</dt>
@@ -849,12 +891,17 @@
                     <dt>取消</dt>
                     <dd>12/21 前可以取消，請注意 Airbnb 訊息</dd>
                 </dl>
+                <div class="navs"><a class="navlink" target="_blank" rel="noopener"
+                        href="https://www.google.com/maps/dir/?api=1&amp;destination=28%20Jellicoe%20St%2C%20Werribee%20VIC%203030">導航到墨爾本住宿
+                        ↗</a></div>
             </article>
 
             <article class="card">
-                <h3>雪梨 B 住宿</h3>
-                <p class="meta">Silkari Urban CKS Sydney Airport Hotel・12/30 14:00 入住 → 1/2 10:00 退房（3 晚）</p>
+                <h3>Silkari Urban CKS Sydney Airport Hotel</h3>
+                <p class="meta">12/30 14:00 入住 → 1/2 10:00 退房（3 晚）</p>
                 <dl class="kv">
+                    <dt>地址</dt>
+                    <dd>35 Levey St, Wolli Creek NSW 2205</dd>
                     <dt>房型</dt>
                     <dd>Standard King Room（2 位大人）＋ Superior Family Room（4 位大人）</dd>
                     <dt>餐食</dt>
@@ -865,8 +912,8 @@
                     <dd>不可退款</dd>
                 </dl>
                 <div class="navs"><a class="navlink" target="_blank" rel="noopener"
-                        href="https://www.google.com/maps/dir/?api=1&amp;destination=Silkari%20Urban%20CKS%20Sydney%20Airport%20Hotel">導航到雪梨
-                        B 住宿 ↗</a></div>
+                        href="https://www.google.com/maps/dir/?api=1&amp;destination=Silkari%20Urban%20CKS%20Sydney%20Airport%20Hotel%2C%2035%20Levey%20St%2C%20Wolli%20Creek%20NSW%202205">導航到
+                        Silkari 飯店 ↗</a></div>
             </article>
 
             <article class="card">
@@ -963,7 +1010,7 @@
                     ["18:15", "抵達桃園機場", "起飛前兩小時"],
                     ["20:15", "CX531 桃園 → 香港", "22:20 抵達香港，轉機 1 小時 35 分"],
                     ["23:55", "CX101 香港 → 雪梨", "12/24 12:00 抵達雪梨", "done:已訂機票"]
-                ], stay: "夜宿機上"
+                ], stay: ["flightOut"]
             },
             {
                 date: "2026-12-24", md: "12/24", wd: "四", d: "D1", short: "抵達雪梨", title: "抵達雪梨・港灣散步", items: [
@@ -971,28 +1018,28 @@
                     ["下午", "雪梨歌劇院", "不入場，外觀拍照", "free:不用門票"],
                     ["", "港灣大橋、麥奎里夫人石椅", "", "free:不用門票"],
                     ["", "採買食物", "隔天聖誕節商店休息，先把食材買齊"]
-                ], stay: "住雪梨 A（有廚房）・第 1 晚"
+                ], stay: ["sydneyYha", 1]
             },
             {
                 date: "2026-12-25", md: "12/25", wd: "五", d: "D2", short: "藍山", title: "聖誕節・藍山一日遊", items: [
                     ["上午", "藍山國家公園、三姊妹岩石", "", "free:不用門票"],
                     ["", "聖母主教座堂", "", "free:不用門票"],
                     ["晚上", "達令港夜景", "全澳商店休息，晚餐靠前一天採買的食材"]
-                ], stay: "住雪梨 A（有廚房）・第 2 晚"
+                ], stay: ["sydneyYha", 2]
             },
             {
                 date: "2026-12-26", md: "12/26", wd: "六", d: "D3", short: "南下墨爾本", title: "節禮日・取車南下墨爾本", items: [
                     ["10:00 前", "Pitt St Mall、維多利亞女王大廈", "Boxing Day 折扣季・取車前先逛"],
                     ["10:00", "雪梨機場取車", "YesDrive・Kia Carnival 8 人座或同級・帶信用卡", "done:已訂車"],
                     ["約 8–9 小時", "開車前往墨爾本", "抵達 Werribee 住宿"]
-                ], stay: "住墨爾本（有廚房）・第 1 晚"
+                ], stay: ["melbourne", 1]
             },
             {
                 date: "2026-12-27", md: "12/27", wd: "日", d: "D4", short: "市區・動物園", title: "墨爾本市區與動物園", items: [
                     ["", "Maru 動物園", "", "book:需門票・建議預約"],
                     ["", "彩虹海灘", ""],
                     ["", "費林德斯街車站", ""]
-                ], stay: "住墨爾本（有廚房）・第 2 晚"
+                ], stay: ["melbourne", 2]
             },
             {
                 date: "2026-12-28", md: "12/28", wd: "一", d: "D5", short: "火車・企鵝", title: "普芬比利鐵路・企鵝歸巢", items: [
@@ -1000,7 +1047,7 @@
                     ["11:30", "普芬比利鐵路提前 check-in", "出發前 60 分鐘開始報到"],
                     ["12:30", "蒸汽火車 Belgrave → Lakeside", "15:20 Lakeside → Belgrave 回程", "done:已訂票・6 位成人"],
                     ["20:30", "菲利浦島企鵝歸巢", "12 月底日落晚，約 20:45 企鵝才會上岸"]
-                ], stay: "住墨爾本（有廚房）・第 3 晚"
+                ], stay: ["melbourne", 3]
             },
             {
                 date: "2026-12-29", md: "12/29", wd: "二", d: "D6", short: "大洋路", title: "大洋路・十二使徒岩", items: [
@@ -1011,27 +1058,27 @@
                     ["14:00–14:30", "阿波羅灣吃龍蝦卷", "晚午餐／下午茶，出發前先確認店家下午還有賣"],
                     ["17:00–17:30", "抵達紀念牌樓拍照", "回程往東經過 Lorne 與 Anglesea 之間"],
                     ["19:30–20:30", "回到墨爾本", "含晚餐與塞車緩衝，最晚約 21:30"]
-                ], stay: "住墨爾本（有廚房）・第 4 晚"
+                ], stay: ["melbourne", 4]
             },
             {
                 date: "2026-12-30", md: "12/30", wd: "三", d: "D7", short: "回雪梨", title: "開車回雪梨", items: [
                     ["約 8–9 小時", "墨爾本開車回雪梨", ""],
-                    ["00:00 前", "雪梨 B 住宿入住", "最晚入住時間 00:00", "warn:午夜前抵達"]
-                ], stay: "住雪梨 B（有早餐）・第 1 晚"
+                    ["00:00 前", "Silkari 飯店入住", "最晚入住時間 00:00", "warn:午夜前抵達"]
+                ], stay: ["silkari", 1]
             },
             {
                 date: "2026-12-31", md: "12/31", wd: "四", d: "D8", short: "跨年煙火", title: "還車・跨年煙火", items: [
                     ["10:00", "雪梨機場還車", ""],
                     ["21:00", "家庭煙火", ""],
                     ["24:00", "倒數大煙火", "迎接 2027 年"]
-                ], stay: "住雪梨 B（有早餐）・第 2 晚"
+                ], stay: ["silkari", 2]
             },
             {
                 date: "2027-01-01", md: "1/1", wd: "五", d: "D9", short: "元旦海灘", title: "元旦・海灘與魚市場", items: [
                     ["", "邦代海灘", "", "free:不用門票"],
                     ["", "Sydney Fish Market", ""],
                     ["", "雪梨大學", "", "free:不用門票"]
-                ], stay: "住雪梨 B（有早餐）・第 3 晚"
+                ], stay: ["silkari", 3]
             },
             {
                 date: "2027-01-02", md: "1/2", wd: "六", d: "D10", short: "返程", title: "動物園・雪梨塔・返程", items: [
@@ -1040,23 +1087,23 @@
                     ["", "雪梨塔", "", "book:需門票・建議預約"],
                     ["20:20", "抵達雪梨機場", "起飛前 2 小時"],
                     ["22:20", "CX138 雪梨 → 香港", "1/3 04:25 抵達香港", "done:已訂機票"]
-                ], stay: "夜宿機上"
+                ], stay: ["flightBack"]
             },
             {
                 date: "2027-01-03", md: "1/3", wd: "日", d: "返抵日", short: "抵達桃園", title: "香港 → 桃園", items: [
                     ["04:25", "抵達香港", "CX138・轉機 3 小時 35 分"],
                     ["08:00", "CX488 香港 → 桃園", ""],
                     ["09:45", "抵達桃園", "旅程結束"]
-                ], stay: ""
+                ], stay: ["none"]
             }
         ];
 
         var EXPENSES = [
             ["機票來回（2 人）", "59,904", "人均 29,952", "台新", "paid:已付款", ""],
             ["機票來回（4 人）", "122,580", "人均 30,645", "台新 flygo", "paid:已付款", ""],
-            ["住宿雪梨 A・12/24–12/26", "12,893", "每人每晚約 1,074", "台新 flygo", "paid:已付款", "不可退款"],
+            ["住宿 Sydney Central YHA・12/24–12/26", "12,893", "每人每晚約 1,074", "台新 flygo", "paid:已付款", "不可退款"],
             ["住宿墨爾本・12/26–12/30", "18,264", "每人每晚 761", "台新", "unpaid:未付款", "12/21 前可取消・注意 Airbnb 訊息"],
-            ["住宿雪梨 B・12/30–1/2", "36,721", "每人每晚約 2,040", "台新 flygo", "paid:已付款", "不可退款"],
+            ["住宿 Silkari 飯店・12/30–1/2", "36,721", "每人每晚約 2,040", "台新 flygo", "paid:已付款", "不可退款"],
             ["租車・12/26–12/31", "14,478", "人均 2,413", "星展", "paid:已付款", "帶信用卡・取車前 48 小時可取消"],
             ["門票・菲利浦島／火車", "9,045", "人均 1,508", "台新玫瑰", "paid:已付款", "不可退款"],
             ["國際駕照", "1,000", "—", "—", "blank:—", ""],
@@ -1069,7 +1116,7 @@
         // key 為時間軸項目標題；值為 [顯示名稱, 搜尋字串]，多地點項目各給一個連結
         var NAV = {
             "抵達桃園機場": [["桃園機場", "Taiwan Taoyuan International Airport"]],
-            "抵達雪梨，前往住宿 check in": [["雪梨機場", "Sydney Airport"]],
+            "抵達雪梨，前往住宿 check in": [["雪梨機場", "Sydney Airport"], ["Sydney Central YHA", "Sydney Central YHA, 11 Rawson Place, Sydney NSW 2000"]],
             "雪梨歌劇院": [["雪梨歌劇院", "Sydney Opera House"]],
             "港灣大橋、麥奎里夫人石椅": [["港灣大橋", "Sydney Harbour Bridge"], ["麥奎里夫人石椅", "Mrs Macquarie's Chair, Sydney"]],
             "藍山國家公園、三姊妹岩石": [["藍山國家公園", "Blue Mountains National Park"], ["三姊妹岩石", "Three Sisters, Katoomba NSW"]],
@@ -1077,7 +1124,7 @@
             "達令港夜景": [["達令港", "Darling Harbour, Sydney"]],
             "Pitt St Mall、維多利亞女王大廈": [["Pitt St Mall", "Pitt Street Mall, Sydney"], ["維多利亞女王大廈", "Queen Victoria Building, Sydney"]],
             "雪梨機場取車": [["雪梨機場", "Sydney Airport"]],
-            "開車前往墨爾本": [["Werribee", "Werribee VIC"]],
+            "開車前往墨爾本": [["墨爾本住宿", "28 Jellicoe St, Werribee VIC 3030"]],
             "Maru 動物園": [["Maru 動物園", "Maru Koala and Animal Park, Grantville VIC"]],
             "彩虹海灘": [["彩虹海灘", "Brighton Beach Boxes, Melbourne"]],
             "費林德斯街車站": [["費林德斯街車站", "Flinders Street Station, Melbourne"]],
@@ -1090,13 +1137,13 @@
             "12 Rocks Beach Bar Cafe": [["12 Rocks", "12 Rocks Beach Bar Cafe, Port Campbell VIC"]],
             "阿波羅灣吃龍蝦卷": [["阿波羅灣", "Apollo Bay VIC"]],
             "抵達紀念牌樓拍照": [["紀念牌樓", "Great Ocean Road Memorial Arch, Eastern View VIC"]],
-            "回到墨爾本": [["Werribee", "Werribee VIC"]],
-            "雪梨 B 住宿入住": [["雪梨 B 住宿", "Silkari Urban CKS Sydney Airport Hotel"]],
+            "回到墨爾本": [["墨爾本住宿", "28 Jellicoe St, Werribee VIC 3030"]],
+            "Silkari 飯店入住": [["Silkari 飯店", "Silkari Urban CKS Sydney Airport Hotel, 35 Levey St, Wolli Creek NSW 2205"]],
             "雪梨機場還車": [["雪梨機場", "Sydney Airport"]],
             "邦代海灘": [["邦代海灘", "Bondi Beach, Sydney"]],
             "Sydney Fish Market": [["Sydney Fish Market", "Sydney Fish Market, Pyrmont NSW"]],
             "雪梨大學": [["雪梨大學", "University of Sydney"]],
-            "住宿退房": [["雪梨 B 住宿", "Silkari Urban CKS Sydney Airport Hotel"]],
+            "住宿退房": [["Silkari 飯店", "Silkari Urban CKS Sydney Airport Hotel, 35 Levey St, Wolli Creek NSW 2205"]],
             "塔龍加動物園": [["塔龍加動物園", "Taronga Zoo Sydney"]],
             "雪梨塔": [["雪梨塔", "Sydney Tower Eye"]],
             "抵達雪梨機場": [["雪梨機場", "Sydney Airport"]],
@@ -1111,6 +1158,46 @@
                 return '<a class="navlink" href="' + url + '" target="_blank" rel="noopener" aria-label="導航到' + esc(pl[0]) + '">' + esc(label) + "</a>";
             }).join("");
             return '<div class="navs">' + links + "</div>";
+        }
+
+        // 每晚住宿：名稱、地址、入住／退房、設備與導航目的地
+        var STAYS = {
+            sydneyYha: {
+                name: "Sydney Central YHA（雪梨中央 YHA）", total: 2,
+                detail: "11 Rawson Place, Sydney NSW 2000（Central 車站對面）・Agoda 訂房・12/24 入住 → 12/26 退房（2 晚）・有廚房・1 間房（大床／4 張單人床・有衛浴）",
+                nav: ["Sydney Central YHA", "Sydney Central YHA, 11 Rawson Place, Sydney NSW 2000"]
+            },
+            melbourne: {
+                name: "墨爾本住宿・Werribee 的房源", total: 4,
+                detail: "28 Jellicoe St, Werribee VIC 3030・Airbnb・12/26 入住 → 12/30 退房（4 晚）・6 人・有廚房",
+                nav: ["墨爾本住宿", "28 Jellicoe St, Werribee VIC 3030"]
+            },
+            silkari: {
+                name: "Silkari Urban CKS Sydney Airport Hotel", total: 3,
+                detail: "35 Levey St, Wolli Creek NSW 2205・12/30 14:00 入住（最晚 00:00）→ 1/2 10:00 退房（3 晚）・有早餐・Standard King Room＋Superior Family Room",
+                nav: ["Silkari 飯店", "Silkari Urban CKS Sydney Airport Hotel, 35 Levey St, Wolli Creek NSW 2205"]
+            },
+            flightOut: {
+                name: "夜宿機上",
+                detail: "CX101 香港 → 雪梨・12/24 12:00 抵達雪梨後前往 Sydney Central YHA check in"
+            },
+            flightBack: {
+                name: "夜宿機上",
+                detail: "CX138 雪梨 → 香港・1/3 04:25 抵達香港，轉 CX488 回桃園"
+            },
+            none: { name: "無住宿", detail: "09:45 抵達桃園，旅程結束" }
+        };
+        function stayHtml(day) {
+            var s = STAYS[day.stay[0]], night = day.stay[1];
+            var nav = s.nav ? '<a class="navlink" href="https://www.google.com/maps/dir/?api=1&destination=' +
+                encodeURIComponent(s.nav[1]) + '" target="_blank" rel="noopener" aria-label="導航到' + esc(s.nav[0]) + '">導航到住宿 ↗</a>' : "";
+            return '<div class="stay"><div class="stay-main">' +
+                '<div class="k">' + (s.nav ? "今晚住宿" : "住宿") + "</div>" +
+                '<div class="stay-name">' + esc(s.name) +
+                (night ? '<span class="tag done">第 ' + night + " 晚／共 " + s.total + " 晚</span>" : "") + "</div>" +
+                '<div class="stay-detail">' + esc(s.detail) + "</div>" +
+                (s.note ? '<div class="stay-note">' + esc(s.note) + "</div>" : "") +
+                "</div>" + nav + "</div>";
         }
 
         function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -1137,9 +1224,7 @@
             sec.className = "panel"; sec.id = "panel-day-" + day.date; sec.setAttribute("role", "tabpanel");
             sec.innerHTML =
                 '<div class="panel-head"><h2>' + day.md + "（" + day.wd + "）" + day.d + "・" + esc(day.title) + "</h2></div>" +
-                '<div class="summary">' +
-                '<div><div class="k">住宿</div><div class="v">' + esc(day.stay || "—") + "</div></div>" +
-                "</div>" +
+                stayHtml(day) +
                 '<div class="timeline">' + items + "</div>";
             dayPanels.appendChild(sec);
         });
