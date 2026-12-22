@@ -166,29 +166,35 @@ ul.guide li::marker{color:var(--accent)}
 .fold-body{padding:2px 14px 14px}
 .fold-body h4:first-of-type{margin-top:6px}
 .quick{margin-top:12px}
-.food{margin-top:22px}
-.food-divider{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-.food-divider::before,.food-divider::after{content:"";flex:1;border-top:2px solid var(--line2)}
-.food-divider h3{font-size:1rem;font-weight:900;color:var(--accent);white-space:nowrap}
-.food-note{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+.tl-item.has-food{cursor:pointer}
+.food-toggle{display:inline-flex;align-items:center;gap:7px;margin-top:9px;min-height:34px;
+  padding:5px 13px;border:1px solid rgba(56,189,248,.5);border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.food-toggle:hover,.food-toggle:focus-visible{border-color:var(--accent);outline:none}
+.food-toggle .chev{width:7px;height:7px;border-right:2px solid var(--accent);
+  border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .18s ease}
+.tl-item.open .food-toggle .chev{transform:rotate(45deg)}
+@media (prefers-reduced-motion: reduce){.food-toggle .chev{transition:none}}
+.spot-food{margin-top:11px;border-top:1px dashed var(--line2);padding-top:10px;cursor:default}
+.food-note{color:var(--muted);font-size:.88rem;margin:0 0 8px}
 .food-note b{color:var(--warn)}
-.food-list{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.food-item{padding:12px 16px;border-top:1px solid var(--line)}
-.food-item:first-child{border-top:none}
+.spot-food-list{list-style:none;margin:0;padding:0}
+.spot-food-item{padding:10px 2px;border-top:1px solid var(--line)}
+.spot-food-item:first-child{border-top:none;padding-top:2px}
 .food-top{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
-.food-name{font-weight:900;font-size:.98rem}
-.food-price{flex:0 0 auto;color:var(--accent);font-weight:900;font-size:.9rem;
+.food-name{font-weight:900;font-size:.96rem}
+.food-price{flex:0 0 auto;color:var(--accent);font-weight:900;font-size:.88rem;
   font-variant-numeric:tabular-nums;text-align:right}
 .food-desc{color:var(--muted);font-size:.89rem;margin-top:2px}
-.food-item .navs{margin-top:7px}
+.food-dist{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:6px}
+.food-dist span{color:var(--ink);font-size:.86rem}
+.food-dist .navlink{flex:0 0 auto}
 @media(max-width:680px){
-  .food{margin-top:18px}
-  .food-divider h3{font-size:.94rem}
-  .food-list{border-radius:10px}
-  .food-item{padding:11px 12px}
+  .food-toggle{font-size:.8rem;min-height:32px;padding:4px 11px}
   .food-top{flex-direction:column;gap:1px}
-  .food-price{text-align:left;font-size:.86rem}
+  .food-price{text-align:left;font-size:.84rem}
   .food-desc{font-size:.85rem}
+  .food-dist span{font-size:.82rem}
 }
 @media(max-width:680px){.fold>summary{padding:11px 12px;font-size:.92rem}.fold-body{padding:2px 12px 12px}}
 
@@ -235,9 +241,8 @@ ul.guide li::marker{color:var(--accent)}
   .navlink{font-size:.76rem;font-weight:500;color:var(--muted);
     border:1px solid var(--line2);border-radius:6px;padding:2px 9px;
     min-height:25px;background:var(--panel)}
-  .tl-item:has(.navs a:only-child){padding-right:62px}
-  .tl-item .navs:has(a:only-child){position:absolute;right:10px;top:50%;
-    transform:translateY(-50%);margin-top:0}
+  .tl-item:has(>.navs a:only-child){padding-right:62px}
+  .tl-item>.navs:has(a:only-child){position:absolute;right:10px;top:12px;margin-top:0}
   .card{padding:13px 14px;border-radius:10px}
   .card + .card{margin-top:10px}
   .card h3{font-size:1rem}
@@ -840,87 +845,197 @@ var todayStr=(function(){
   return n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate());
 })();
 
-// 每日附近平價餐飲：[店名, 吃什麼, 約價, 導航搜尋字串]；價格為 2026/12 查到的約價，台幣以 AUD 1 ≈ NT$21 估算
-var FOOD={
-"2026-12-23":{note:"出發日簡單吃，機上也有餐；把預算留給澳洲。",items:[
- ["桃園機場美食街","出境前吃飽一點，牛肉麵、滷肉飯等台式餐點","約 NT$200–400","Taiwan Taoyuan International Airport"],
- ["香港機場轉機","轉機 1 小時 35 分，時間夠再買點心或粥麵，趕的話直接登機","約 NT$250–450","Hong Kong International Airport"]]},
-"2026-12-24":{note:"歌劇院、Circular Quay 一帶是觀光價，回 Central／Haymarket 附近吃便宜很多；<b>今晚記得採買 12/25 的食材</b>。",items:[
- ["Spice Alley（Chippendale）","Central 車站旁的亞洲美食巷，泰式、馬來、越式攤位集中，離 YHA 步行可到","約 AUD 15–20（約 NT$315–420）","Spice Alley, Chippendale NSW"],
- ["Mappen（Town Hall）","日式烏龍麵／蕎麥麵自助式，快速又便宜","約 AUD 12–15（約 NT$250–315）","Mappen, 537 George Street, Sydney NSW"],
- ["Marrickville Pork Roll（Haymarket）","越式法包（banh mi）外帶，逛街途中墊肚子剛好","約 AUD 10–14（約 NT$210–295）","Marrickville Pork Roll, Steam Mill Lane, Haymarket NSW"]]},
-"2026-12-25":{note:"<b>聖誕節多數餐廳、超市、烘焙坊都關門</b>（藍山 Katoomba 也不例外），午餐靠前一天採買的三明治／食材帶上山；回市區後唐人街是少數有開的地方，假日可能加收約 10–15% 附加費。",items:[
- ["前一天採買＋YHA 廚房","12/24 先買麵包、火腿起司、水果和晚餐食材，聖誕節這天最穩","超市採買約 AUD 10–15／人（約 NT$210–315）","Woolworths Metro Central, Sydney NSW"],
- ["The Eight 八樂居（Market City, Haymarket）","聖誕節有開的港式飲茶，6 人分食點心最划算，離 YHA 近","約 AUD 20–25／人（約 NT$420–525）","The Eight Restaurant, Market City, Haymarket NSW"],
- ["7-Eleven／加油站便利商店","聖誕節少數有開的補給點，咖啡、三明治、零食","約 AUD 5–12（約 NT$105–250）","7-Eleven Haymarket, Sydney NSW"]]},
-"2026-12-26":{note:"節禮日（Boxing Day）部分店家休息或加收假日附加費，高速公路休息站和沿途城鎮烘焙坊是主力；開 8–9 小時，午餐停一站、晚餐到 Werribee 再吃。",items:[
- ["Trappers Bakery（Goulburn）","雪梨南下約 2 小時，大美利諾羊對面，肉派、麵包、咖啡，休息站等級的方便","派約 AUD 7–10（約 NT$145–210）","Trappers Bakery, Goulburn NSW"],
- ["Gundagai Bakery（Gundagai）","約中途的老牌烘焙坊，得獎肉派和三明治，適合當午餐站","約 AUD 8–14（約 NT$170–295）","Gundagai Bakery, 184 Sheridan Street, Gundagai NSW"],
- ["Racecourse Fish & Chips（Werribee）","抵達住宿後的外帶晚餐，Single Pack 有魚、薯條、飲料","套餐約 AUD 16（約 NT$335）","Racecourse Fish and Chips, 86 Cottrell St, Werribee VIC"]]},
-"2026-12-27":{note:"Maru 在 Grantville、彩虹小屋在 Brighton、最後回市區，沿路吃不用繞路。",items:[
- ["Grantville Pantry（Grantville）","Maru 動物園附近的咖啡館，早午餐、三明治、咖啡","約 AUD 15–22（約 NT$315–460）","Grantville Pantry, 1509 Bass Highway, Grantville VIC"],
- ["King Prawn Seafood & Grill（Brighton）","彩虹小屋附近的炸魚薯條外帶，魚排加小薯條分著吃","約 AUD 11–17（約 NT$230–355）","King Prawn Seafood and Grill, 171 Martin Street, Brighton VIC"],
- ["Shanghai Village（墨爾本唐人街）","費林德斯街車站逛完走去唐人街，蒸餃 15 顆一盤，6 人多點幾盤分食","水餃約 AUD 15／盤（約 NT$315）","Shanghai Village, 112 Little Bourke Street, Melbourne VIC"]]},
-"2026-12-28":{note:"11:30 要 check-in，午餐在 Lakeside 或 Belgrave 簡單吃；企鵝約 20:45 才上岸，晚餐先在 Cowes／San Remo 吃外帶再去等。",items:[
- ["Railway Café（Lakeside 車站）","火車終點站內的咖啡館，起司漢堡、羊肉捲餅含薯條","約 AUD 22–25（約 NT$460–525）","Lakeside Visitor Centre, Puffing Billy Railway, Emerald VIC"],
- ["Belgrave Fish & Chips（Belgrave）","回 Belgrave 後或出發前外帶，炸魚排加薯條","約 AUD 11–18（約 NT$230–380）","Belgrave Fish and Chips, 1654 Burwood Highway, Belgrave VIC"],
- ["Island Pies（Newhaven）","往菲利浦島路上，招牌扇貝派和各種肉派","派約 AUD 8–13（約 NT$170–275）","Island Pies, Newhaven VIC"]]},
-"2026-12-29":{note:"行程已排 12 Rocks 和阿波羅灣龍蝦卷（龍蝦卷通常超過預算）；以下是平價備選，Port Campbell 和 Apollo Bay 鎮上吃比景點遊客中心便宜。",items:[
- ["Port Campbell Takeaway","十二使徒岩附近小鎮主街，炸魚薯條、漢堡外帶","約 AUD 15–20（約 NT$315–420）","Port Campbell Takeaway, 16 Lord Street, Port Campbell VIC"],
- ["Apollo Bay Bakery","招牌扇貝派約 AUD 15、牛肉派更便宜，配咖啡就是一餐","約 AUD 8–16（約 NT$170–335）","Apollo Bay Bakery, 125 Great Ocean Road, Apollo Bay VIC"],
- ["Apollo Bay Fishermen's Co-op","漁港直營的炸魚薯條，新鮮又相對平價（營業日出發前先確認）","約 AUD 18–22（約 NT$380–460）","Apollo Bay Fishermen's Co-op, 18 Pascoe Street, Apollo Bay VIC"]]},
-"2026-12-30":{note:"回程同樣 9 小時，午餐在沿途城鎮解決，<b>不要餓著肚子趕還車</b>；到 Wolli Creek 已經晚了，住宿附近就有平價選擇。",items:[
- ["Gundagai Bakery（Gundagai）","回程中途站，肉派、三明治加咖啡快速解決","約 AUD 8–14（約 NT$170–295）","Gundagai Bakery, 184 Sheridan Street, Gundagai NSW"],
- ["Trappers Bakery（Goulburn）","進雪梨前最後一個大休息點，補咖啡和點心提神","約 AUD 7–12（約 NT$145–250）","Trappers Bakery, Goulburn NSW"],
- ["JML Dumplings（Wolli Creek）","Silkari 附近的水餃、生煎包，入住後步行可到","約 AUD 14–20（約 NT$295–420）","JML Dumplings, 1 Brodie Spark Drive, Wolli Creek NSW"]]},
-"2026-12-31":{note:"凌晨排隊市區店家都還沒開，<b>前一晚先買好麵包、三明治和零食帶去</b>；10:00 進場後場內有餐車和酒吧（不能帶酒、玻璃瓶），餐車排隊久，建議 21:00 家庭煙火前先吃完晚餐。",items:[
- ["前一晚在 Wolli Creek 採買","麵包、三明治、水果、零食當夜排早餐和午餐，空水壺進場後裝水","約 AUD 10–15／人（約 NT$210–315）","Woolworths Wolli Creek, NSW"],
- ["Fleet Steps 場內餐車","進場後唯一的熱食來源，漢堡、炸物等餐車餐點，價格是活動價","約 AUD 18–25（約 NT$380–525）","Fleet Steps, Royal Botanic Garden Sydney"],
- ["JML Dumplings／上海生煎（Wolli Creek）","出發夜排前的晚餐先吃飽，住宿附近步行可到","約 AUD 14–20（約 NT$295–420）","Shanghai Fried Dumpling, Discovery Point Place, Wolli Creek NSW"]]},
-"2027-01-01":{note:"元旦部分店家加收假日附加費；魚市場 2026 年已搬到 Glebe 的 Blackwattle Bay 新館（1 Bridge Road），價格比舊館高，<b>生魚片、生蠔用分食最划算</b>，炸魚薯條一份約 AUD 28 已超預算。",items:[
- ["Sydney Fish Market（Glebe 新館）","生魚片、生蠔、熟蝦買來 6 人分食，人均壓在預算內","分食約 AUD 15–24／人（約 NT$315–505）","Sydney Fish Market, 1 Bridge Road, Glebe NSW"],
- ["Get Sashimi（Bondi）","邦代海灘旁的壽司外帶，Poke Bowl 或手捲","Poke 約 AUD 20–22（約 NT$420–460）","Get Sashimi, 182 Campbell Parade, Bondi Beach NSW"],
- ["Newtown／Glebe 一帶","雪梨大學附近學生區，泰式、越式餐廳平價選擇多","約 AUD 15–22（約 NT$315–460）","King Street, Newtown NSW"]]},
-"2027-01-02":{note:"退房後行李先寄放，動物園和雪梨塔之間在市區吃一餐，晚上去機場前再簡單吃。",items:[
- ["Forage & Graze（Taronga 動物園入口）","不用門票就能進的咖啡館，三明治、可頌、咖啡","三明治約 AUD 16–18（約 NT$335–380）","Forage and Graze, Taronga Zoo, Mosman NSW"],
- ["Oiden（Town Hall）","日式丼飯，和牛丼、炸雞丼都便宜，雪梨塔逛完順路","約 AUD 13–16（約 NT$275–335）","Oiden, 537 George Street, Sydney NSW"],
- ["雪梨機場美食街","20:20 到機場，登機前簡單吃，機上還有餐","約 AUD 18–24（約 NT$380–505）","Sydney Airport International Terminal"]]},
-"2027-01-03":{note:"返抵日，香港轉機時間長，可以好好吃一頓早餐。",items:[
- ["香港機場美食街","轉機 3 小時 35 分，港式點心、粥麵、燒味飯","約 NT$300–500","Hong Kong International Airport"],
- ["桃園機場／回家吃","09:45 抵達，旅程結束","—","Taiwan Taoyuan International Airport"]]}
+// 點景點展開的附近平價餐飲：key 為「日期|時間軸項目標題」
+// items: [店名, 吃什麼, 約價, 距離景點多遠／交通方式, 導航搜尋字串]
+// 價格為 2026/12 查到的約價，台幣以 AUD 1 ≈ NT$21 估算；距離為約略步行／車程
+var FOOD_SPOTS={
+"2026-12-23|抵達桃園機場":{note:"出發日簡單吃，機上也有餐，把預算留給澳洲。",items:[
+ ["桃園機場美食街","出境前吃飽一點，牛肉麵、滷肉飯等台式餐點","約 NT$200–400","航廈內步行約 5–10 分鐘","Taiwan Taoyuan International Airport"],
+ ["桃園機場便利商店","飯糰、三明治、咖啡，趕時間墊肚子","約 NT$80–180","航廈內步行約 3–8 分鐘","Taiwan Taoyuan International Airport"]]},
+"2026-12-23|CX101 香港 → 雪梨":{note:"轉機 1 小時 35 分，時間夠再買，趕的話直接登機。",items:[
+ ["香港機場美食街","港式點心、粥麵、燒味飯","約 NT$250–450","轉機區內步行約 5–10 分鐘","Hong Kong International Airport"],
+ ["香港機場便利商店","麵包、飲料、零食帶上機","約 NT$100–250","轉機區內步行約 3–8 分鐘","Hong Kong International Airport"]]},
+"2026-12-24|抵達雪梨，前往住宿 check in":{note:"歌劇院、Circular Quay 一帶是觀光價，回 Central／Haymarket 附近吃便宜很多；<b>今晚記得採買 12/25 的食材</b>。",items:[
+ ["Marrickville Pork Roll（Haymarket）","越式法包（banh mi）外帶，逛街途中墊肚子剛好","約 AUD 10–14（約 NT$210–295）","從 YHA 步行約 9 分鐘・約 700 公尺","Marrickville Pork Roll, Steam Mill Lane, Haymarket NSW"],
+ ["Spice Alley（Chippendale）","Central 車站旁的亞洲美食巷，泰式、馬來、越式攤位集中","約 AUD 15–20（約 NT$315–420）","從 YHA 步行約 13 分鐘・約 1 公里","Spice Alley, Chippendale NSW"],
+ ["Mappen（Town Hall）","日式烏龍麵／蕎麥麵自助式，快速又便宜","約 AUD 12–15（約 NT$250–315）","從 YHA 步行約 15 分鐘・約 1.1 公里","Mappen, 537 George Street, Sydney NSW"]]},
+"2026-12-24|雪梨歌劇院":{note:"歌劇院裡面的餐廳多半超過預算，走回 Circular Quay 車站一帶吃。",items:[
+ ["McDonald's Circular Quay（Gateway）","漢堡、薯條、咖啡，24 小時營業","約 AUD 10–16（約 NT$210–335）","步行約 9 分鐘・約 650 公尺","McDonald's Circular Quay, 1 Macquarie Place, Sydney NSW"],
+ ["Hero Sushi（Gateway, Circular Quay）","壽司捲、壽司盒外帶，坐在港邊吃","約 AUD 12–18（約 NT$250–380）","步行約 9 分鐘・約 650 公尺","Hero Sushi Gateway, Alfred Street, Circular Quay NSW"],
+ ["Woolworths Metro Circular Quay","三明治、壽司、烤雞，超市價最省","約 AUD 8–15（約 NT$170–315）","步行約 10 分鐘・約 700 公尺","Woolworths Metro Circular Quay, Alfred Street, Sydney NSW"]]},
+"2026-12-24|港灣大橋、麥奎里夫人石椅":{note:"兩個點相距一段路，距離分別標；平價選擇都在 Circular Quay／The Rocks 一帶。",items:[
+ ["Pancakes on the Rocks（The Rocks）","鬆餅、披薩、肋排，6 人分食剛好","約 AUD 18–24（約 NT$380–505）","從港灣大橋南端步行約 6 分鐘・約 450 公尺；從石椅步行約 20 分鐘","Pancakes on the Rocks, 4 Hickson Road, The Rocks NSW"],
+ ["McDonald's Circular Quay（Gateway）","漢堡、薯條、咖啡，24 小時營業","約 AUD 10–16（約 NT$210–335）","從石椅步行約 18 分鐘・約 1.3 公里；從港灣大橋南端步行約 12 分鐘","McDonald's Circular Quay, 1 Macquarie Place, Sydney NSW"],
+ ["Hero Sushi（Gateway, Circular Quay）","壽司捲、壽司盒外帶","約 AUD 12–18（約 NT$250–380）","從石椅步行約 18 分鐘・約 1.3 公里","Hero Sushi Gateway, Alfred Street, Circular Quay NSW"]]},
+"2026-12-24|採買食物":{note:"<b>隔天聖誕節商店休息</b>，麵包、火腿起司、水果和晚餐食材今晚一次買齊。",items:[
+ ["Woolworths Metro Central","超市採買聖誕節食材和三明治材料","採買約 AUD 10–15／人（約 NT$210–315）","從 YHA 步行約 5 分鐘・約 350 公尺","Woolworths Metro Central, Sydney NSW"],
+ ["Paddy's Markets（Haymarket）","蔬果、麵包、零食，市場價比超市便宜","約 AUD 5–15（約 NT$105–315）","從 YHA 步行約 10 分鐘・約 750 公尺","Paddy's Markets, Haymarket NSW"],
+ ["7-Eleven（Haymarket）","咖啡、三明治、零食補給","約 AUD 5–12（約 NT$105–250）","從 YHA 步行約 8 分鐘・約 600 公尺","7-Eleven Haymarket, Sydney NSW"]]},
+"2026-12-25|藍山國家公園、三姊妹岩石":{note:"<b>聖誕節多數餐廳、超市、烘焙坊都關門</b>（Katoomba 也不例外），午餐靠前一天採買帶上山；下面兩家鎮上的店聖誕節多半休息，出發前先確認有開再去。",items:[
+ ["前一天採買＋Echo Point 野餐","三明治、水果、零食帶上山，聖誕節這天最穩","約 AUD 10–15／人（約 NT$210–315）","在三姊妹岩石旁直接吃，不用移動","Echo Point, Katoomba NSW"],
+ ["Hominy Bakery（Katoomba）","肉派、酸種麵包、咖啡，鎮上排隊名店","約 AUD 8–15（約 NT$170–315）","搭 686 巴士約 6 分鐘到 Katoomba 鎮上（步行約 25 分鐘・約 1.8 公里，超過 20 分鐘建議搭巴士）","Hominy Bakery, 185 Katoomba Street, Katoomba NSW"],
+ ["The Yellow Deli（Katoomba）","三明治、湯、沙拉，木屋風格咖啡館","約 AUD 15–22（約 NT$315–460）","搭 686 巴士約 6 分鐘（步行約 25 分鐘・約 1.8 公里，建議搭巴士）","The Yellow Deli, 214 Katoomba Street, Katoomba NSW"]]},
+"2026-12-25|聖母主教座堂":{note:"聖誕節市區多數店關門，唐人街是少數有開的地方，假日可能加收約 10–15% 附加費。",items:[
+ ["The Eight 八樂居（Market City, Haymarket）","港式飲茶，6 人分食點心最划算，聖誕節有開的機率高","約 AUD 20–25／人（約 NT$420–525）","步行約 18 分鐘・約 1.3 公里","The Eight Restaurant, Market City, Haymarket NSW"],
+ ["Mappen（Town Hall）","日式烏龍麵／蕎麥麵，快速便宜（聖誕節可能休息，先確認）","約 AUD 12–15（約 NT$250–315）","步行約 13 分鐘・約 950 公尺","Mappen, 537 George Street, Sydney NSW"],
+ ["7-Eleven（Haymarket）","咖啡、三明治、零食，聖誕節少數有開的補給點","約 AUD 5–12（約 NT$105–250）","步行約 18 分鐘・約 1.3 公里","7-Eleven Haymarket, Sydney NSW"]]},
+"2026-12-25|達令港夜景":{note:"聖誕節晚上達令港餐廳多半休息或加收附加費，先確認有開再去；晚餐也可以靠 YHA 廚房煮前一天買的食材。",items:[
+ ["McDonald's Darling Quarter","漢堡、薯條、咖啡，營業時間長","約 AUD 10–16（約 NT$210–335）","步行約 5 分鐘・約 400 公尺（達令港南端）","McDonald's Darling Quarter, 1 Harbour Street, Sydney NSW"],
+ ["Marrickville Pork Roll（Steam Mill Lane）","越式法包外帶，唐人街旁","約 AUD 10–14（約 NT$210–295）","步行約 10 分鐘・約 750 公尺","Marrickville Pork Roll, Steam Mill Lane, Haymarket NSW"],
+ ["The Eight 八樂居（Market City, Haymarket）","港式飲茶分食，聖誕節有開的機率高","約 AUD 20–25／人（約 NT$420–525）","步行約 10 分鐘・約 800 公尺","The Eight Restaurant, Market City, Haymarket NSW"]]},
+"2026-12-26|Pitt St Mall、維多利亞女王大廈":{note:"節禮日（Boxing Day）部分店家休息或加收假日附加費，取車前在市區簡單吃。",items:[
+ ["Sushi Hub（QVB）","壽司捲、壽司盒外帶","約 AUD 11–17（約 NT$230–355）","就在維多利亞女王大廈裡，步行約 2 分鐘","Sushi Hub QVB, 455 George Street, Sydney NSW"],
+ ["Mappen（Town Hall）","日式烏龍麵／蕎麥麵自助式","約 AUD 12–15（約 NT$250–315）","步行約 6 分鐘・約 450 公尺","Mappen, 537 George Street, Sydney NSW"],
+ ["Oiden（Town Hall）","日式丼飯，和牛丼、炸雞丼都便宜","約 AUD 13–16（約 NT$275–335）","步行約 6 分鐘・約 450 公尺","Oiden, 537 George Street, Sydney NSW"]]},
+"2026-12-26|雪梨機場取車":{note:"取車前簡單吃就好，路上休息站再吃正餐。",items:[
+ ["雪梨機場美食街","漢堡、亞洲餐、咖啡，選擇多但機場價","約 AUD 18–24（約 NT$380–505）","航廈內步行約 5–10 分鐘","Sydney Airport"],
+ ["雪梨機場咖啡／便利商店","咖啡、三明治、零食帶上車","約 AUD 6–14（約 NT$125–295）","航廈內步行約 3–8 分鐘","Sydney Airport"]]},
+"2026-12-26|開車前往墨爾本":{note:"開 8–9 小時，午餐停一站、晚餐到 Werribee 再吃；節禮日部分店家休息或加收假日附加費。",items:[
+ ["Trappers Bakery（Goulburn）","肉派、麵包、咖啡，大美利諾羊對面，休息站等級的方便","派約 AUD 7–10（約 NT$145–210）","開車約 2 小時到 Goulburn，離高速公路約 5 分鐘車程（無法步行）","Trappers Bakery, Goulburn NSW"],
+ ["Gundagai Bakery（Gundagai）","約中途的老牌烘焙坊，得獎肉派和三明治，適合當午餐站","約 AUD 8–14（約 NT$170–295）","開車約 4.5 小時到 Gundagai，鎮上主街離高速出口約 3 分鐘車程","Gundagai Bakery, 184 Sheridan Street, Gundagai NSW"],
+ ["Racecourse Fish & Chips（Werribee）","抵達住宿後的外帶晚餐，Single Pack 有魚、薯條、飲料","套餐約 AUD 16（約 NT$335）","抵達住宿後開車約 5 分鐘（步行約 25 分鐘，建議開車外帶）","Racecourse Fish and Chips, 86 Cottrell St, Werribee VIC"]]},
+"2026-12-27|Maru 動物園":{items:[
+ ["Homestead Bistro（Maru 園內）","漢堡、炸魚薯條、輕食，看著動物園吃午餐","約 AUD 16–24（約 NT$335–505）","園內步行約 2 分鐘","Maru Koala and Animal Park, 1650 Bass Highway, Grantville VIC"],
+ ["Grantville Pantry（Grantville）","肉派、司康、三明治、咖啡，自製烘焙小店","約 AUD 12–20（約 NT$250–420）","開車約 3 分鐘・約 1.4 公里（步行約 18 分鐘沿公路，建議開車）","Grantville Pantry, 1509 Bass Highway, Grantville VIC"],
+ ["Grantville Bakehouse（Grantville）","肉派、香腸卷、香草切片，烘焙坊外帶最便宜","約 AUD 7–13（約 NT$145–275）","開車約 3 分鐘・約 1.4 公里（步行約 18 分鐘沿公路，建議開車）","Grantville Bakehouse, 1509 Bass Highway, Grantville VIC"]]},
+"2026-12-27|彩虹海灘":{note:"彩虹小屋旁邊沒有店，平價選擇在 Martin Street 一帶，走過去或開車都行。",items:[
+ ["King Prawn Seafood & Grill（Brighton）","炸魚薯條外帶，魚排加小薯條分著吃","約 AUD 11–17（約 NT$230–355）","步行約 16 分鐘・約 1.2 公里（開車約 4 分鐘）","King Prawn Seafood and Grill, 171 Martin Street, Brighton VIC"],
+ ["Martin Street Cafe & Providore（Brighton）","三明治、捲餅、咖啡","三明治約 AUD 14（約 NT$295）","步行約 16 分鐘・約 1.2 公里（開車約 4 分鐘）","Martin Street Cafe, 147 Martin Street, Brighton VIC"],
+ ["House of Bread and Pastries（Brighton）","麵包、糕點、咖啡外帶","約 AUD 6–12（約 NT$125–250）","步行約 16 分鐘・約 1.2 公里（開車約 4 分鐘）","House of Bread and Pastries, 155 Martin Street, Brighton VIC"]]},
+"2026-12-27|費林德斯街車站":{items:[
+ ["Degraves Street 咖啡館群","墨爾本巷弄咖啡館，早午餐、三明治、咖啡","約 AUD 15–22（約 NT$315–460）","步行約 3 分鐘・約 200 公尺","Degraves Street, Melbourne VIC"],
+ ["McDonald's（Swanston St／Flinders St 口）","漢堡、薯條、咖啡","約 AUD 10–16（約 NT$210–335）","步行約 4 分鐘・約 300 公尺","McDonald's Swanston Street, Melbourne VIC"],
+ ["Shanghai Village（墨爾本唐人街）","蒸餃 15 顆一盤，6 人多點幾盤分食","水餃約 AUD 15／盤（約 NT$315）","步行約 9 分鐘・約 650 公尺","Shanghai Village, 112 Little Bourke Street, Melbourne VIC"]]},
+"2026-12-28|開車出發":{note:"Werribee 到 Belgrave 開車約 1.5 小時，11:30 check-in 前在 Belgrave 鎮上吃早午餐，店都在車站附近。",items:[
+ ["Puffing Billy Cafe & Bar（Belgrave）","早午餐、漢堡、三明治","約 AUD 15–22（約 NT$315–460）","抵達 Belgrave 後步行約 3 分鐘・約 250 公尺（離 Belgrave 車站）","Puffing Billy Cafe, 1674 Burwood Highway, Belgrave VIC"],
+ ["Belgrave Fish & Chips（Belgrave）","炸魚排加薯條外帶","約 AUD 11–18（約 NT$230–380）","步行約 4 分鐘・約 300 公尺（離 Belgrave 車站）","Belgrave Fish and Chips, 1654 Burwood Highway, Belgrave VIC"],
+ ["The Blacksmith（Belgrave）","烘焙坊＋咖啡館，漢堡、糕點、咖啡","約 AUD 14–22（約 NT$295–460）","步行約 5 分鐘・約 400 公尺（離 Belgrave 車站）","The Blacksmith, 1700 Burwood Highway, Belgrave VIC"]]},
+"2026-12-28|蒸汽火車 Belgrave → Lakeside":{note:"午餐在 Lakeside 簡單吃，回程到 Belgrave 再補，或往菲利浦島路上買派。",items:[
+ ["Railway Café（Lakeside 車站）","火車終點站內的咖啡館，起司漢堡、羊肉捲餅含薯條","約 AUD 22–25（約 NT$460–525）","步行約 1 分鐘，就在 Lakeside 車站內","Lakeside Visitor Centre, Puffing Billy Railway, Emerald VIC"],
+ ["Belgrave Fish & Chips（Belgrave）","回 Belgrave 後外帶炸魚薯條","約 AUD 11–18（約 NT$230–380）","回程抵達 Belgrave 車站後步行約 4 分鐘・約 300 公尺","Belgrave Fish and Chips, 1654 Burwood Highway, Belgrave VIC"],
+ ["Island Pies（Newhaven）","往菲利浦島路上，招牌扇貝派和各種肉派","派約 AUD 8–13（約 NT$170–275）","開車往菲利浦島約 1.5 小時後順路，離企鵝歸巢開車約 15 分鐘（無法步行）","Island Pies, Newhaven VIC"]]},
+"2026-12-28|菲利浦島企鵝歸巢":{note:"企鵝約 20:45 才上岸，晚餐先在 Cowes／Newhaven 吃外帶再去等，不要餓著肚子等。",items:[
+ ["Island Pies（Newhaven）","扇貝派、肉派外帶，進島前先吃","派約 AUD 8–13（約 NT$170–275）","開車約 15 分鐘・約 14 公里（無法步行）","Island Pies, Newhaven VIC"],
+ ["Nat's Rustic Beach Feed（Cowes）","炸魚薯條、漢堡，份量大又平價","約 AUD 14–20（約 NT$295–420）","開車約 15 分鐘・約 12 公里（無法步行）","Nat's Rustic Beach Feed, 16 Thompson Avenue, Cowes VIC"],
+ ["企鵝歸巢遊客中心咖啡館","簡餐、咖啡、零食，進場前最後補給","約 AUD 12–20（約 NT$250–420）","步行約 2 分鐘，就在遊客中心","Penguin Parade Visitor Centre, Phillip Island VIC"]]},
+"2026-12-29|出發":{note:"06:30–07:00 出發，早餐前一晚先買好或在 Werribee 快速解決，不要餓著開長途。",items:[
+ ["Coles Werribee","前一晚買麵包、牛奶、水果，早上在住宿吃最省時","約 AUD 8–14／人（約 NT$170–295）","從住宿開車約 6 分鐘（步行約 30 分鐘，建議開車）","Coles Werribee, Werribee VIC"],
+ ["McDonald's Werribee","早餐漢堡、咖啡帶上車","約 AUD 10–16（約 NT$210–335）","從住宿開車約 6 分鐘","McDonald's Werribee VIC"]]},
+"2026-12-29|十二使徒岩":{note:"景點本身只有遊客中心小賣部，正餐開車到 Port Campbell 鎮上吃（行程 11:45 已排 12 Rocks）。",items:[
+ ["十二使徒岩遊客中心小賣部","咖啡、零食、冰淇淋","約 AUD 6–12（約 NT$125–250）","步行約 3 分鐘，就在遊客中心","Twelve Apostles Visitor Centre, Port Campbell VIC"],
+ ["Port Campbell Takeaway","炸魚薯條、漢堡外帶，鎮上主街","約 AUD 15–20（約 NT$315–420）","開車約 12 分鐘・約 12 公里（無法步行）","Port Campbell Takeaway, 16 Lord Street, Port Campbell VIC"],
+ ["Cafe on Lords（Port Campbell）","肉派、三明治、咖啡，烘焙咖啡館","約 AUD 10–18（約 NT$210–380）","開車約 12 分鐘・約 12 公里（無法步行）","Cafe on Lords, 25 Lord Street, Port Campbell VIC"]]},
+"2026-12-29|阿德湖峽、倫敦橋":{note:"展望台一帶沒有商店，水和零食先帶好，正餐到 Port Campbell 吃。",items:[
+ ["Port Campbell Takeaway","炸魚薯條、漢堡外帶","約 AUD 15–20（約 NT$315–420）","開車約 10–15 分鐘（無法步行）","Port Campbell Takeaway, 16 Lord Street, Port Campbell VIC"],
+ ["Cafe on Lords（Port Campbell）","肉派、三明治、咖啡","約 AUD 10–18（約 NT$210–380）","開車約 10–15 分鐘（無法步行）","Cafe on Lords, 25 Lord Street, Port Campbell VIC"]]},
+"2026-12-29|12 Rocks Beach Bar Cafe":{note:"這家就是行程排的午餐；以下是同鎮步行可到的平價備選。",items:[
+ ["Cafe on Lords（Port Campbell）","肉派、三明治、咖啡","約 AUD 10–18（約 NT$210–380）","步行約 3 分鐘・約 200 公尺","Cafe on Lords, 25 Lord Street, Port Campbell VIC"],
+ ["Grassroots Deli Cafe（Port Campbell）","早午餐、漢堡、沙拉碗","約 AUD 16–24（約 NT$335–505）","步行約 3 分鐘・約 200 公尺","Grassroots Deli Cafe, 28 Lord Street, Port Campbell VIC"],
+ ["Port Campbell Takeaway","炸魚薯條、漢堡外帶到海邊吃","約 AUD 15–20（約 NT$315–420）","步行約 4 分鐘・約 300 公尺","Port Campbell Takeaway, 16 Lord Street, Port Campbell VIC"]]},
+"2026-12-29|阿波羅灣吃龍蝦卷":{note:"龍蝦卷通常超過預算，以下是鎮上平價選擇，出發前先確認店家下午還有賣。",items:[
+ ["Apollo Bay Bakery","招牌扇貝派約 AUD 15、牛肉派更便宜，配咖啡就是一餐","約 AUD 8–16（約 NT$170–335）","步行約 5 分鐘・約 400 公尺（鎮中心）","Apollo Bay Bakery, 125 Great Ocean Road, Apollo Bay VIC"],
+ ["Apollo Bay Fishermen's Co-op","漁港直營的炸魚薯條，新鮮又相對平價（營業日出發前先確認）","約 AUD 18–22（約 NT$380–460）","步行約 8 分鐘・約 600 公尺","Apollo Bay Fishermen's Co-op, 18 Pascoe Street, Apollo Bay VIC"],
+ ["IGA Apollo Bay","超市買麵包、熟食、水果野餐","約 AUD 10–15／人（約 NT$210–315）","步行約 6 分鐘・約 450 公尺","IGA Apollo Bay, Apollo Bay VIC"]]},
+"2026-12-29|抵達紀念牌樓拍照":{note:"紀念牌樓旁邊沒有商店，拍照停留不久；Lorne 在牌樓西側（剛經過），要吃東西往東開到 Anglesea 鎮上順路。",items:[
+ ["Anglesea 鎮上咖啡館（Great Ocean Road）","咖啡、三明治、炸魚薯條，鎮上主街選擇多","約 AUD 15–22（約 NT$315–460）","往東開車約 20 分鐘・約 18 公里，回墨爾本順路（無法步行）","Great Ocean Road, Anglesea VIC"],
+ ["Lorne 鎮上咖啡館（Mountjoy Parade）","咖啡、三明治、炸魚薯條","約 AUD 15–22（約 NT$315–460）","往西回頭開車約 15 分鐘・約 13 公里（無法步行）","Mountjoy Parade, Lorne VIC"],
+ ["自帶零食和水","牌樓旁無商店，車上先備好","—","不用移動，拍照後繼續往墨爾本開","Great Ocean Road Memorial Arch, Eastern View VIC"]]},
+"2026-12-29|回到墨爾本":{note:"回到 Werribee 已晚，外帶或超市買食材回住宿煮最省事。",items:[
+ ["Racecourse Fish & Chips（Werribee）","炸魚薯條套餐外帶","套餐約 AUD 16（約 NT$335）","從住宿開車約 5 分鐘（步行約 25 分鐘，建議開車）","Racecourse Fish and Chips, 86 Cottrell St, Werribee VIC"],
+ ["Coles Werribee","買晚餐食材回住宿廚房煮","約 AUD 10–15／人（約 NT$210–315）","從住宿開車約 6 分鐘","Coles Werribee, Werribee VIC"],
+ ["McDonald's Werribee","漢堡、薯條，晚歸最方便","約 AUD 10–16（約 NT$210–335）","從住宿開車約 6 分鐘","McDonald's Werribee VIC"]]},
+"2026-12-30|從 Werribee 出發回雪梨":{note:"回程約 9 小時，午餐在沿途城鎮解決，<b>不要餓著肚子趕還車</b>。",items:[
+ ["Gundagai Bakery（Gundagai）","回程中途站，肉派、三明治加咖啡快速解決","約 AUD 8–14（約 NT$170–295）","開車約 4.5 小時到 Gundagai，鎮上主街離高速出口約 3 分鐘車程","Gundagai Bakery, 184 Sheridan Street, Gundagai NSW"],
+ ["Trappers Bakery（Goulburn）","進雪梨前最後一個大休息點，補咖啡和點心提神","約 AUD 7–12（約 NT$145–250）","開車約 7 小時到 Goulburn，離高速公路約 5 分鐘車程","Trappers Bakery, Goulburn NSW"],
+ ["Coles Werribee（出發前）","出發前買早餐和車上零食、水","約 AUD 8–14／人（約 NT$170–295）","從住宿開車約 6 分鐘","Coles Werribee, Werribee VIC"]]},
+"2026-12-30|前往 Silkari 飯店入住":{note:"到 Wolli Creek 已晚，住宿附近步行就有平價選擇；順便買隔天夜排的食物。",items:[
+ ["Shanghai Fried Dumpling 上海生煎（Wolli Creek）","生煎包、水餃，住宿附近","約 AUD 14–20（約 NT$295–420）","從 Silkari 步行約 8 分鐘・約 600 公尺","Shanghai Fried Dumpling, Discovery Point Place, Wolli Creek NSW"],
+ ["JML Dumplings（Wolli Creek）","水餃、生煎包","約 AUD 14–20（約 NT$295–420）","從 Silkari 步行約 9 分鐘・約 650 公尺","JML Dumplings, 1 Brodie Spark Drive, Wolli Creek NSW"],
+ ["Woolworths Wolli Creek","買夜排用的麵包、三明治、水果、零食","約 AUD 10–15／人（約 NT$210–315）","從 Silkari 步行約 10 分鐘・約 750 公尺","Woolworths Wolli Creek, NSW"]]},
+"2026-12-31|安檢進場往 Fleet Steps":{note:"凌晨排隊市區店家多半沒開，<b>前一晚先買好食物帶去</b>；10:00 進場後不能出去再進來，場內餐車排隊久，建議 21:00 家庭煙火前先吃完晚餐。不能帶酒、玻璃瓶。",items:[
+ ["Fleet Steps 場內餐車","進場後唯一的熱食來源，漢堡、炸物等餐車餐點，價格是活動價","約 AUD 18–25（約 NT$380–525）","步行約 2–5 分鐘，就在場內","Fleet Steps, Royal Botanic Garden Sydney"],
+ ["前一晚在 Wolli Creek 採買自帶","麵包、三明治、水果、零食當夜排早餐和午餐，空水壺進場後裝水","約 AUD 10–15／人（約 NT$210–315）","前一晚從 Silkari 步行約 10 分鐘・約 750 公尺到 Woolworths 採買","Woolworths Wolli Creek, NSW"],
+ ["McDonald's Circular Quay（進場前）","24 小時營業的漢堡、咖啡；只能進場前吃，離開隊伍要有人顧位置，凌晨排隊時不建議離隊","約 AUD 10–16（約 NT$210–335）","從藝術館步行約 18 分鐘・約 1.3 公里","McDonald's Circular Quay, 1 Macquarie Place, Sydney NSW"]]},
+"2027-01-01|邦代海灘":{note:"元旦部分店家加收假日附加費；海灘旁 Campbell Parade 一排外帶店最方便。",items:[
+ ["Oporto Bondi Beach","葡式烤雞漢堡 Bondi Burger，創始店就在邦代","約 AUD 13–18（約 NT$275–380）","步行約 3 分鐘・約 250 公尺（Campbell Parade）","Oporto Bondi Beach, 152-162 Campbell Parade, Bondi Beach NSW"],
+ ["Get Sashimi（Bondi）","壽司外帶，Poke Bowl 或手捲","Poke 約 AUD 20–22（約 NT$420–460）","步行約 4 分鐘・約 300 公尺","Get Sashimi, 182 Campbell Parade, Bondi Beach NSW"],
+ ["Bondi Surf Seafoods","炸魚薯條外帶回海灘吃","約 AUD 15–20（約 NT$315–420）","步行約 4 分鐘・約 300 公尺（Campbell Parade）","Bondi Surf Seafoods, Campbell Parade, Bondi Beach NSW"]]},
+"2027-01-01|Sydney Fish Market":{note:"魚市場 2026 年已搬到 Glebe 的 Blackwattle Bay 新館（1 Bridge Road），價格比舊館高，<b>生魚片、生蠔用分食最划算</b>，炸魚薯條一份約 AUD 28 已超預算。",items:[
+ ["Sydney Fish Market 場內生鮮分食","生魚片、生蠔、熟蝦買來 6 人分食，人均壓在預算內","分食約 AUD 15–24／人（約 NT$315–505）","步行約 1 分鐘，就在市場裡面","Sydney Fish Market, 1 Bridge Road, Glebe NSW"],
+ ["Glebe Point Road 咖啡館群","咖啡、三明治、早午餐，市場太擠時的備選","約 AUD 15–22（約 NT$315–460）","步行約 10 分鐘・約 750 公尺","Glebe Point Road, Glebe NSW"]]},
+"2027-01-01|雪梨大學":{note:"大學附近學生區平價選擇多，往 Newtown 或 Chippendale 走。",items:[
+ ["Toby's Estate（Chippendale）","咖啡、早午餐，City Road 上","約 AUD 16–22（約 NT$335–460）","步行約 13 分鐘・約 950 公尺","Toby's Estate, City Road, Chippendale NSW"],
+ ["King Street（Newtown）餐廳群","泰式、越式餐廳平價選擇多，學生區","約 AUD 15–22（約 NT$315–460）","步行約 16 分鐘・約 1.2 公里","King Street, Newtown NSW"],
+ ["Spice Alley（Chippendale）","亞洲美食巷，泰式、馬來、越式攤位集中","約 AUD 15–20（約 NT$315–420）","步行約 19 分鐘・約 1.4 公里","Spice Alley, Chippendale NSW"]]},
+"2027-01-02|住宿退房":{note:"退房後行李先寄放，在 Wolli Creek 吃完再出發。",items:[
+ ["Shanghai Fried Dumpling 上海生煎（Wolli Creek）","生煎包、水餃","約 AUD 14–20（約 NT$295–420）","從 Silkari 步行約 8 分鐘・約 600 公尺","Shanghai Fried Dumpling, Discovery Point Place, Wolli Creek NSW"],
+ ["JML Dumplings（Wolli Creek）","水餃、生煎包","約 AUD 14–20（約 NT$295–420）","從 Silkari 步行約 9 分鐘・約 650 公尺","JML Dumplings, 1 Brodie Spark Drive, Wolli Creek NSW"],
+ ["Woolworths Wolli Creek","麵包、三明治、水果，超市價","約 AUD 8–14（約 NT$170–295）","從 Silkari 步行約 10 分鐘・約 750 公尺","Woolworths Wolli Creek, NSW"]]},
+"2027-01-02|塔龍加動物園":{items:[
+ ["Forage & Graze（Taronga 入口）","不用門票就能進的咖啡館，三明治、可頌、咖啡","三明治約 AUD 16–18（約 NT$335–380）","步行約 2 分鐘，就在動物園入口旁","Forage and Graze, Taronga Zoo, Mosman NSW"],
+ ["Taronga 園內餐廳／咖啡館","漢堡、沙拉、咖啡，園內解決最省時","約 AUD 16–24（約 NT$335–505）","園內步行約 5 分鐘","Taronga Zoo Sydney, Mosman NSW"],
+ ["Mosman 鎮上咖啡館（Military Road）","咖啡、早午餐、三明治，選擇比園內多","約 AUD 15–22（約 NT$315–460）","搭巴士約 10 分鐘（步行約 30 分鐘太遠，建議搭巴士）","Military Road, Mosman NSW"]]},
+"2027-01-02|雪梨塔":{items:[
+ ["Westfield Sydney 美食街","各國餐點美食街，選擇最多","約 AUD 16–24（約 NT$335–505）","步行約 3 分鐘・約 250 公尺","Westfield Sydney, Pitt Street Mall, Sydney NSW"],
+ ["Oiden（Town Hall）","日式丼飯，和牛丼、炸雞丼都便宜","約 AUD 13–16（約 NT$275–335）","步行約 6 分鐘・約 450 公尺","Oiden, 537 George Street, Sydney NSW"],
+ ["Mappen（Town Hall）","日式烏龍麵／蕎麥麵自助式","約 AUD 12–15（約 NT$250–315）","步行約 6 分鐘・約 450 公尺","Mappen, 537 George Street, Sydney NSW"]]},
+"2027-01-02|抵達雪梨機場":{note:"20:20 到機場，登機前簡單吃，機上還有餐。",items:[
+ ["雪梨機場美食街","漢堡、亞洲餐、咖啡","約 AUD 18–24（約 NT$380–505）","航廈內步行約 5–10 分鐘","Sydney Airport International Terminal"],
+ ["雪梨機場咖啡／便利商店","咖啡、三明治、零食","約 AUD 6–14（約 NT$125–295）","航廈內步行約 3–8 分鐘","Sydney Airport International Terminal"]]},
+"2027-01-03|抵達香港":{note:"轉機 3 小時 35 分，可以好好吃一頓早餐。",items:[
+ ["香港機場美食街","港式點心、粥麵、燒味飯","約 NT$300–500","轉機區內步行約 5–10 分鐘","Hong Kong International Airport"],
+ ["香港機場便利商店","麵包、飲料、零食","約 NT$100–250","轉機區內步行約 3–8 分鐘","Hong Kong International Airport"]]},
+"2027-01-03|抵達桃園":{note:"09:45 抵達，旅程結束。",items:[
+ ["桃園機場美食街","牛肉麵、滷肉飯等台式餐點","約 NT$200–400","航廈內步行約 5–10 分鐘","Taiwan Taoyuan International Airport"],
+ ["桃園機場便利商店","飯糰、三明治、咖啡","約 NT$80–180","航廈內步行約 3–8 分鐘","Taiwan Taoyuan International Airport"]]}
 };
-function foodHtml(day){
-  var f=FOOD[day.date];
+function spotFoodHtml(day,title){
+  var f=FOOD_SPOTS[day.date+"|"+title];
   if(!f) return "";
   var items=f.items.map(function(it){
-    var nav=it[3]?'<div class="navs"><a class="navlink" href="https://www.google.com/maps/dir/?api=1&destination='+
-      encodeURIComponent(it[3])+'" target="_blank" rel="noopener" aria-label="導航到'+esc(it[0])+'">導航</a></div>':"";
-    return '<div class="food-item"><div class="food-top"><span class="food-name">'+esc(it[0])+"</span>"+
+    var nav=it[4]?'<a class="navlink" href="https://www.google.com/maps/dir/?api=1&destination='+
+      encodeURIComponent(it[4])+'" target="_blank" rel="noopener" aria-label="導航到'+esc(it[0])+'">導航 ↗</a>':"";
+    return '<li class="spot-food-item"><div class="food-top"><span class="food-name">'+esc(it[0])+"</span>"+
       '<span class="food-price">'+esc(it[2])+"</span></div>"+
-      '<div class="food-desc">'+esc(it[1])+"</div>"+nav+"</div>";
+      '<div class="food-desc">'+esc(it[1])+"</div>"+
+      '<div class="food-dist"><span>距離：'+esc(it[3])+"</span>"+nav+"</div></li>";
   }).join("");
-  return '<div class="food"><div class="food-divider"><h3>附近吃的（約台幣 500 以下）</h3></div>'+
+  return '<button type="button" class="food-toggle" aria-expanded="false">附近吃的（約台幣 500 以下）<span class="chev" aria-hidden="true"></span></button>'+
+    '<div class="spot-food" hidden>'+
     (f.note?'<p class="food-note">'+f.note+"</p>":"")+
-    '<div class="food-list">'+items+"</div></div>";
+    '<ul class="spot-food-list">'+items+"</ul></div>";
 }
 
 var dayPanels=document.getElementById("dayPanels");
 DAYS.forEach(function(day){
   var items=day.items.map(function(it,idx){
     var soft=/^(上午|下午|晚上|約)/.test(it[0]||"")||!it[0];
-    return '<div class="tl-item"><span class="num">'+(idx+1)+"</span>"+
+    var food=spotFoodHtml(day,it[1]);
+    return '<div class="tl-item'+(food?" has-food":"")+'"><span class="num">'+(idx+1)+"</span>"+
       (it[0]?'<div class="time'+(soft?" soft":"")+'">'+esc(it[0])+"</div>":"")+
       '<div class="title">'+esc(it[1])+tagHtml(it[3])+"</div>"+
-      (it[2]?'<div class="desc">'+esc(it[2])+"</div>":"")+navHtml(it[1])+"</div>";
+      (it[2]?'<div class="desc">'+esc(it[2])+"</div>":"")+navHtml(it[1])+food+"</div>";
   }).join("");
   var sec=document.createElement("section");
   sec.className="panel"; sec.id="panel-day-"+day.date; sec.setAttribute("role","tabpanel");
   sec.innerHTML=
     '<div class="panel-head"><h2>'+day.md+"（"+day.wd+"）"+day.d+"・"+esc(day.title)+"</h2></div>"+
     stayHtml(day)+
-    '<div class="timeline">'+items+"</div>"+
-    foodHtml(day);
+    '<div class="timeline">'+items+"</div>";
   dayPanels.appendChild(sec);
+});
+
+
+// 點景點項目（或「附近吃的」按鈕）展開／收合附近吃的列點，導航連結除外
+dayPanels.addEventListener("click",function(e){
+  if(e.target.closest("a")) return;
+  var item=e.target.closest(".tl-item.has-food");
+  if(!item) return;
+  var panel=item.querySelector(".spot-food");
+  var btn=item.querySelector(".food-toggle");
+  var open=item.classList.toggle("open");
+  panel.hidden=!open;
+  btn.setAttribute("aria-expanded",open?"true":"false");
 });
 
 var TABS=DAYS.map(function(day){
