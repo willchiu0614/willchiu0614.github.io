@@ -149,6 +149,17 @@ ul.guide li::marker{color:var(--accent)}
 .fold-body{padding:2px 14px 14px}
 .fold-body h4:first-of-type{margin-top:6px}
 .quick{margin-top:12px}
+.plan-divider{display:flex;align-items:center;gap:14px;margin:22px 0 14px}
+.plan-divider::before,.plan-divider::after{content:"";flex:1;border-top:1px solid var(--line2)}
+.plan-divider span{flex:0 0 auto;font-size:.86rem;font-weight:900;letter-spacing:.14em;color:var(--warn);
+  border:1px solid rgba(245,176,76,.5);border-radius:999px;padding:4px 16px;background:rgba(245,176,76,.08)}
+.alt-card{margin-top:0}
+.alt-warn{margin-top:12px;background:rgba(244,114,182,.08);border:1px solid rgba(244,114,182,.35);
+  border-radius:10px;padding:11px 14px;font-size:.92rem}
+.alt-warn b{color:var(--bad)}
+.alt-lite{margin-top:10px;background:var(--accent-soft);border:1px solid rgba(56,189,248,.4);
+  border-radius:10px;padding:11px 14px;font-size:.92rem}
+.alt-lite b{color:var(--accent)}
 @media(max-width:680px){.fold>summary{padding:11px 12px;font-size:.92rem}.fold-body{padding:2px 12px 12px}}
 
 @media(max-width:680px){
@@ -790,6 +801,31 @@ var todayStr=(function(){
   return n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate());
 })();
 
+// 12/24 D1 備案二：Watsons Bay 海岸徒步（原本計畫下方分隔線之後）
+var ALT_D1=
+  '<div class="plan-divider" role="separator" aria-label="備案二"><span>備案二</span></div>'+
+  '<article class="card alt-card">'+
+    '<h3>Watsons Bay 海岸徒步<span class="tag warn">全程約 6.5–7 小時</span><span class="tag warn">第一天會很趕</span></h3>'+
+    '<p class="meta">Circular Quay 渡輪出發・South Head 半島＋海岸步道・Rose Bay 渡輪回來</p>'+
+    '<div class="steps">'+
+      '<div class="step key"><div class="when">渡輪約 25 分</div><div class="what"><b>Circular Quay → Watsons Bay</b>'+
+      '<span>參觀歌劇院後坐渡輪很順：Circular Quay 碼頭就在歌劇院旁邊，步行幾分鐘就到；渡輪出港沿途會經過歌劇院正面，從海上看歌劇院和港灣大橋，本身就是一段港灣遊船。</span></div></div>'+
+      '<div class="step"><div class="when">步行約 2 小時</div><div class="what"><b>South Head 半島步道</b>'+
+      '<span>繞半島一圈，看燈塔與雪梨港入口。</span></div></div>'+
+      '<div class="step"><div class="when">步行約 3 小時</div><div class="what"><b>海岸步道 Watsons Bay → Rose Bay</b>'+
+      '<span>沿港灣南岸往西走，經過多個海灣與觀景點。</span></div></div>'+
+      '<div class="step"><div class="when">渡輪回程</div><div class="what"><b>Rose Bay → Circular Quay</b>'+
+      '<span>從 Rose Bay Wharf 搭渡輪回 Circular Quay，再回住宿。</span></div></div>'+
+    '</div>'+
+    '<div class="alt-warn"><b>注意：</b>全程約 6.5–7 小時。第一天中午 12:00 才抵達雪梨、check in 後最快下午出發，走完已是晚上，加上前一晚紅眼航班，會很趕；<b>雨天不建議</b>，海岸步道濕滑、風大。</div>'+
+    '<div class="alt-lite"><b>精華版：</b>只走 South Head 一圈約 1–1.5 小時，在 Watsons Bay 吃炸魚薯條，搭渡輪回 Circular Quay，傍晚前結束——第一天比較走得完。</div>'+
+    '<div class="navs">'+
+      '<a class="navlink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Circular%20Quay%20Wharf%2C%20Sydney%20NSW">Circular Quay 導航 ↗</a>'+
+      '<a class="navlink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Watsons%20Bay%20Wharf%2C%20Watsons%20Bay%20NSW">Watsons Bay Wharf 導航 ↗</a>'+
+      '<a class="navlink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rose%20Bay%20Wharf%2C%20Rose%20Bay%20NSW">Rose Bay Wharf 導航 ↗</a>'+
+    '</div>'+
+  '</article>';
+
 var dayPanels=document.getElementById("dayPanels");
 DAYS.forEach(function(day){
   var items=day.items.map(function(it,idx){
@@ -804,7 +840,8 @@ DAYS.forEach(function(day){
   sec.innerHTML=
     '<div class="panel-head"><h2>'+day.md+"（"+day.wd+"）"+day.d+"・"+esc(day.title)+"</h2></div>"+
     stayHtml(day)+
-    '<div class="timeline">'+items+"</div>";
+    '<div class="timeline">'+items+"</div>"+
+    (day.date==="2026-12-24"?ALT_D1:"");
   dayPanels.appendChild(sec);
 });
 
