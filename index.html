@@ -166,17 +166,6 @@ ul.guide li::marker{color:var(--accent)}
 .fold-body{padding:2px 14px 14px}
 .fold-body h4:first-of-type{margin-top:6px}
 .quick{margin-top:12px}
-.plan-divider{display:flex;align-items:center;gap:14px;margin:22px 0 14px}
-.plan-divider::before,.plan-divider::after{content:"";flex:1;border-top:1px solid var(--line2)}
-.plan-divider span{flex:0 0 auto;font-size:.86rem;font-weight:900;letter-spacing:.14em;color:var(--warn);
-  border:1px solid rgba(245,176,76,.5);border-radius:999px;padding:4px 16px;background:rgba(245,176,76,.08)}
-.alt-card{margin-top:0}
-.alt-warn{margin-top:12px;background:rgba(244,114,182,.08);border:1px solid rgba(244,114,182,.35);
-  border-radius:10px;padding:11px 14px;font-size:.92rem}
-.alt-warn b{color:var(--bad)}
-.alt-lite{margin-top:10px;background:var(--accent-soft);border:1px solid rgba(56,189,248,.4);
-  border-radius:10px;padding:11px 14px;font-size:.92rem}
-.alt-lite b{color:var(--accent)}
 @media(max-width:680px){.fold>summary{padding:11px 12px;font-size:.92rem}.fold-body{padding:2px 12px 12px}}
 
 @media(max-width:680px){
@@ -827,29 +816,6 @@ var todayStr=(function(){
   return n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate());
 })();
 
-// 12/24 D1 備案二：Watsons Bay 精華版（原本計畫下方分隔線之後）
-var ALT_D1=
-  '<div class="plan-divider" role="separator" aria-label="備案二"><span>備案二</span></div>'+
-  '<article class="card alt-card">'+
-    '<h3>Watsons Bay 精華版<span class="tag done">傍晚前結束</span></h3>'+
-    '<p class="meta">Circular Quay 渡輪出發・South Head 半島一圈・渡輪回 Circular Quay</p>'+
-    '<div class="steps">'+
-      '<div class="step key"><div class="when">14:15／最晚 14:45</div><div class="what"><b>F9 Circular Quay → Watsons Bay</b>'+
-      '<span>參觀歌劇院後坐渡輪很順：Circular Quay 碼頭就在歌劇院旁邊，步行幾分鐘就到；渡輪出港沿途會經過歌劇院正面，從海上看歌劇院和港灣大橋，本身就是一段港灣遊船。12/24 去程搭 14:15（14:38 抵達）或最晚 14:45（15:08 抵達）；15:45 之後班次只到 Rose Bay，不到 Watsons Bay。</span></div></div>'+
-      '<div class="step"><div class="when">步行約 1–1.5 小時</div><div class="what"><b>South Head 半島一圈</b>'+
-      '<span>繞半島一圈，看燈塔與雪梨港入口。</span></div></div>'+
-      '<div class="step"><div class="when">用餐</div><div class="what"><b>Watsons Bay 吃炸魚薯條</b>'+
-      '<span>在 Watsons Bay 用餐休息。</span></div></div>'+
-      '<div class="step"><div class="when">末班 16:15</div><div class="what"><b>Watsons Bay → Circular Quay</b>'+
-      '<span>回程末班 16:15 出發，16:38 抵達 Circular Quay，再回住宿，傍晚前結束。錯過末班船可搭 324／325 巴士回市區，約 50 分鐘。</span></div></div>'+
-    '</div>'+
-    '<div class="navs">'+
-      '<a class="navlink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Circular%20Quay%20Wharf%2C%20Sydney%20NSW">Circular Quay 導航 ↗</a>'+
-      '<a class="navlink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Watsons%20Bay%20Wharf%2C%20Watsons%20Bay%20NSW">Watsons Bay Wharf 導航 ↗</a>'+
-      '<a class="navlink" target="_blank" rel="noopener" href="https://transportnsw.info/documents/timetables/93-F9-Watsons-Bay-20260919-20261224.pdf">F9 官方時刻表 ↗</a>'+
-    '</div>'+
-  '</article>';
-
 var dayPanels=document.getElementById("dayPanels");
 DAYS.forEach(function(day){
   var items=day.items.map(function(it,idx){
@@ -864,8 +830,7 @@ DAYS.forEach(function(day){
   sec.innerHTML=
     '<div class="panel-head"><h2>'+day.md+"（"+day.wd+"）"+day.d+"・"+esc(day.title)+"</h2></div>"+
     stayHtml(day)+
-    '<div class="timeline">'+items+"</div>"+
-    (day.date==="2026-12-24"?ALT_D1:"");
+    '<div class="timeline">'+items+"</div>";
   dayPanels.appendChild(sec);
 });
 
