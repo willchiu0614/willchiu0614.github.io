@@ -166,6 +166,30 @@ ul.guide li::marker{color:var(--accent)}
 .fold-body{padding:2px 14px 14px}
 .fold-body h4:first-of-type{margin-top:6px}
 .quick{margin-top:12px}
+.food{margin-top:22px}
+.food-divider{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.food-divider::before,.food-divider::after{content:"";flex:1;border-top:2px solid var(--line2)}
+.food-divider h3{font-size:1rem;font-weight:900;color:var(--accent);white-space:nowrap}
+.food-note{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+.food-note b{color:var(--warn)}
+.food-list{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.food-item{padding:12px 16px;border-top:1px solid var(--line)}
+.food-item:first-child{border-top:none}
+.food-top{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+.food-name{font-weight:900;font-size:.98rem}
+.food-price{flex:0 0 auto;color:var(--accent);font-weight:900;font-size:.9rem;
+  font-variant-numeric:tabular-nums;text-align:right}
+.food-desc{color:var(--muted);font-size:.89rem;margin-top:2px}
+.food-item .navs{margin-top:7px}
+@media(max-width:680px){
+  .food{margin-top:18px}
+  .food-divider h3{font-size:.94rem}
+  .food-list{border-radius:10px}
+  .food-item{padding:11px 12px}
+  .food-top{flex-direction:column;gap:1px}
+  .food-price{text-align:left;font-size:.86rem}
+  .food-desc{font-size:.85rem}
+}
 @media(max-width:680px){.fold>summary{padding:11px 12px;font-size:.92rem}.fold-body{padding:2px 12px 12px}}
 
 @media(max-width:680px){
@@ -756,7 +780,7 @@ var NAV={
  "步行到 Martin Place 車站":[["Martin Place 車站","Martin Place Station, Sydney NSW"]],
  "搭 T4 南下回 Wolli Creek":[["Silkari 飯店","Silkari Urban CKS Sydney Airport Hotel, 35 Levey St, Wolli Creek NSW 2205"]],
  "邦代海灘":[["邦代海灘","Bondi Beach, Sydney"]],
- "Sydney Fish Market":[["Sydney Fish Market","Sydney Fish Market, Pyrmont NSW"]],
+ "Sydney Fish Market":[["Sydney Fish Market","Sydney Fish Market, 1 Bridge Road, Glebe NSW"]],
  "雪梨大學":[["雪梨大學","University of Sydney"]],
  "住宿退房":[["Silkari 飯店","Silkari Urban CKS Sydney Airport Hotel, 35 Levey St, Wolli Creek NSW 2205"]],
  "塔龍加動物園":[["塔龍加動物園","Taronga Zoo Sydney"]],
@@ -816,6 +840,70 @@ var todayStr=(function(){
   return n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate());
 })();
 
+// 每日附近平價餐飲：[店名, 吃什麼, 約價, 導航搜尋字串]；價格為 2026/12 查到的約價，台幣以 AUD 1 ≈ NT$21 估算
+var FOOD={
+"2026-12-23":{note:"出發日簡單吃，機上也有餐；把預算留給澳洲。",items:[
+ ["桃園機場美食街","出境前吃飽一點，牛肉麵、滷肉飯等台式餐點","約 NT$200–400","Taiwan Taoyuan International Airport"],
+ ["香港機場轉機","轉機 1 小時 35 分，時間夠再買點心或粥麵，趕的話直接登機","約 NT$250–450","Hong Kong International Airport"]]},
+"2026-12-24":{note:"歌劇院、Circular Quay 一帶是觀光價，回 Central／Haymarket 附近吃便宜很多；<b>今晚記得採買 12/25 的食材</b>。",items:[
+ ["Spice Alley（Chippendale）","Central 車站旁的亞洲美食巷，泰式、馬來、越式攤位集中，離 YHA 步行可到","約 AUD 15–20（約 NT$315–420）","Spice Alley, Chippendale NSW"],
+ ["Mappen（Town Hall）","日式烏龍麵／蕎麥麵自助式，快速又便宜","約 AUD 12–15（約 NT$250–315）","Mappen, 537 George Street, Sydney NSW"],
+ ["Marrickville Pork Roll（Haymarket）","越式法包（banh mi）外帶，逛街途中墊肚子剛好","約 AUD 10–14（約 NT$210–295）","Marrickville Pork Roll, Steam Mill Lane, Haymarket NSW"]]},
+"2026-12-25":{note:"<b>聖誕節多數餐廳、超市、烘焙坊都關門</b>（藍山 Katoomba 也不例外），午餐靠前一天採買的三明治／食材帶上山；回市區後唐人街是少數有開的地方，假日可能加收約 10–15% 附加費。",items:[
+ ["前一天採買＋YHA 廚房","12/24 先買麵包、火腿起司、水果和晚餐食材，聖誕節這天最穩","超市採買約 AUD 10–15／人（約 NT$210–315）","Woolworths Metro Central, Sydney NSW"],
+ ["The Eight 八樂居（Market City, Haymarket）","聖誕節有開的港式飲茶，6 人分食點心最划算，離 YHA 近","約 AUD 20–25／人（約 NT$420–525）","The Eight Restaurant, Market City, Haymarket NSW"],
+ ["7-Eleven／加油站便利商店","聖誕節少數有開的補給點，咖啡、三明治、零食","約 AUD 5–12（約 NT$105–250）","7-Eleven Haymarket, Sydney NSW"]]},
+"2026-12-26":{note:"節禮日（Boxing Day）部分店家休息或加收假日附加費，高速公路休息站和沿途城鎮烘焙坊是主力；開 8–9 小時，午餐停一站、晚餐到 Werribee 再吃。",items:[
+ ["Trappers Bakery（Goulburn）","雪梨南下約 2 小時，大美利諾羊對面，肉派、麵包、咖啡，休息站等級的方便","派約 AUD 7–10（約 NT$145–210）","Trappers Bakery, Goulburn NSW"],
+ ["Gundagai Bakery（Gundagai）","約中途的老牌烘焙坊，得獎肉派和三明治，適合當午餐站","約 AUD 8–14（約 NT$170–295）","Gundagai Bakery, 184 Sheridan Street, Gundagai NSW"],
+ ["Racecourse Fish & Chips（Werribee）","抵達住宿後的外帶晚餐，Single Pack 有魚、薯條、飲料","套餐約 AUD 16（約 NT$335）","Racecourse Fish and Chips, 86 Cottrell St, Werribee VIC"]]},
+"2026-12-27":{note:"Maru 在 Grantville、彩虹小屋在 Brighton、最後回市區，沿路吃不用繞路。",items:[
+ ["Grantville Pantry（Grantville）","Maru 動物園附近的咖啡館，早午餐、三明治、咖啡","約 AUD 15–22（約 NT$315–460）","Grantville Pantry, 1509 Bass Highway, Grantville VIC"],
+ ["King Prawn Seafood & Grill（Brighton）","彩虹小屋附近的炸魚薯條外帶，魚排加小薯條分著吃","約 AUD 11–17（約 NT$230–355）","King Prawn Seafood and Grill, 171 Martin Street, Brighton VIC"],
+ ["Shanghai Village（墨爾本唐人街）","費林德斯街車站逛完走去唐人街，蒸餃 15 顆一盤，6 人多點幾盤分食","水餃約 AUD 15／盤（約 NT$315）","Shanghai Village, 112 Little Bourke Street, Melbourne VIC"]]},
+"2026-12-28":{note:"11:30 要 check-in，午餐在 Lakeside 或 Belgrave 簡單吃；企鵝約 20:45 才上岸，晚餐先在 Cowes／San Remo 吃外帶再去等。",items:[
+ ["Railway Café（Lakeside 車站）","火車終點站內的咖啡館，起司漢堡、羊肉捲餅含薯條","約 AUD 22–25（約 NT$460–525）","Lakeside Visitor Centre, Puffing Billy Railway, Emerald VIC"],
+ ["Belgrave Fish & Chips（Belgrave）","回 Belgrave 後或出發前外帶，炸魚排加薯條","約 AUD 11–18（約 NT$230–380）","Belgrave Fish and Chips, 1654 Burwood Highway, Belgrave VIC"],
+ ["Island Pies（Newhaven）","往菲利浦島路上，招牌扇貝派和各種肉派","派約 AUD 8–13（約 NT$170–275）","Island Pies, Newhaven VIC"]]},
+"2026-12-29":{note:"行程已排 12 Rocks 和阿波羅灣龍蝦卷（龍蝦卷通常超過預算）；以下是平價備選，Port Campbell 和 Apollo Bay 鎮上吃比景點遊客中心便宜。",items:[
+ ["Port Campbell Takeaway","十二使徒岩附近小鎮主街，炸魚薯條、漢堡外帶","約 AUD 15–20（約 NT$315–420）","Port Campbell Takeaway, 16 Lord Street, Port Campbell VIC"],
+ ["Apollo Bay Bakery","招牌扇貝派約 AUD 15、牛肉派更便宜，配咖啡就是一餐","約 AUD 8–16（約 NT$170–335）","Apollo Bay Bakery, 125 Great Ocean Road, Apollo Bay VIC"],
+ ["Apollo Bay Fishermen's Co-op","漁港直營的炸魚薯條，新鮮又相對平價（營業日出發前先確認）","約 AUD 18–22（約 NT$380–460）","Apollo Bay Fishermen's Co-op, 18 Pascoe Street, Apollo Bay VIC"]]},
+"2026-12-30":{note:"回程同樣 9 小時，午餐在沿途城鎮解決，<b>不要餓著肚子趕還車</b>；到 Wolli Creek 已經晚了，住宿附近就有平價選擇。",items:[
+ ["Gundagai Bakery（Gundagai）","回程中途站，肉派、三明治加咖啡快速解決","約 AUD 8–14（約 NT$170–295）","Gundagai Bakery, 184 Sheridan Street, Gundagai NSW"],
+ ["Trappers Bakery（Goulburn）","進雪梨前最後一個大休息點，補咖啡和點心提神","約 AUD 7–12（約 NT$145–250）","Trappers Bakery, Goulburn NSW"],
+ ["JML Dumplings（Wolli Creek）","Silkari 附近的水餃、生煎包，入住後步行可到","約 AUD 14–20（約 NT$295–420）","JML Dumplings, 1 Brodie Spark Drive, Wolli Creek NSW"]]},
+"2026-12-31":{note:"凌晨排隊市區店家都還沒開，<b>前一晚先買好麵包、三明治和零食帶去</b>；10:00 進場後場內有餐車和酒吧（不能帶酒、玻璃瓶），餐車排隊久，建議 21:00 家庭煙火前先吃完晚餐。",items:[
+ ["前一晚在 Wolli Creek 採買","麵包、三明治、水果、零食當夜排早餐和午餐，空水壺進場後裝水","約 AUD 10–15／人（約 NT$210–315）","Woolworths Wolli Creek, NSW"],
+ ["Fleet Steps 場內餐車","進場後唯一的熱食來源，漢堡、炸物等餐車餐點，價格是活動價","約 AUD 18–25（約 NT$380–525）","Fleet Steps, Royal Botanic Garden Sydney"],
+ ["JML Dumplings／上海生煎（Wolli Creek）","出發夜排前的晚餐先吃飽，住宿附近步行可到","約 AUD 14–20（約 NT$295–420）","Shanghai Fried Dumpling, Discovery Point Place, Wolli Creek NSW"]]},
+"2027-01-01":{note:"元旦部分店家加收假日附加費；魚市場 2026 年已搬到 Glebe 的 Blackwattle Bay 新館（1 Bridge Road），價格比舊館高，<b>生魚片、生蠔用分食最划算</b>，炸魚薯條一份約 AUD 28 已超預算。",items:[
+ ["Sydney Fish Market（Glebe 新館）","生魚片、生蠔、熟蝦買來 6 人分食，人均壓在預算內","分食約 AUD 15–24／人（約 NT$315–505）","Sydney Fish Market, 1 Bridge Road, Glebe NSW"],
+ ["Get Sashimi（Bondi）","邦代海灘旁的壽司外帶，Poke Bowl 或手捲","Poke 約 AUD 20–22（約 NT$420–460）","Get Sashimi, 182 Campbell Parade, Bondi Beach NSW"],
+ ["Newtown／Glebe 一帶","雪梨大學附近學生區，泰式、越式餐廳平價選擇多","約 AUD 15–22（約 NT$315–460）","King Street, Newtown NSW"]]},
+"2027-01-02":{note:"退房後行李先寄放，動物園和雪梨塔之間在市區吃一餐，晚上去機場前再簡單吃。",items:[
+ ["Forage & Graze（Taronga 動物園入口）","不用門票就能進的咖啡館，三明治、可頌、咖啡","三明治約 AUD 16–18（約 NT$335–380）","Forage and Graze, Taronga Zoo, Mosman NSW"],
+ ["Oiden（Town Hall）","日式丼飯，和牛丼、炸雞丼都便宜，雪梨塔逛完順路","約 AUD 13–16（約 NT$275–335）","Oiden, 537 George Street, Sydney NSW"],
+ ["雪梨機場美食街","20:20 到機場，登機前簡單吃，機上還有餐","約 AUD 18–24（約 NT$380–505）","Sydney Airport International Terminal"]]},
+"2027-01-03":{note:"返抵日，香港轉機時間長，可以好好吃一頓早餐。",items:[
+ ["香港機場美食街","轉機 3 小時 35 分，港式點心、粥麵、燒味飯","約 NT$300–500","Hong Kong International Airport"],
+ ["桃園機場／回家吃","09:45 抵達，旅程結束","—","Taiwan Taoyuan International Airport"]]}
+};
+function foodHtml(day){
+  var f=FOOD[day.date];
+  if(!f) return "";
+  var items=f.items.map(function(it){
+    var nav=it[3]?'<div class="navs"><a class="navlink" href="https://www.google.com/maps/dir/?api=1&destination='+
+      encodeURIComponent(it[3])+'" target="_blank" rel="noopener" aria-label="導航到'+esc(it[0])+'">導航</a></div>':"";
+    return '<div class="food-item"><div class="food-top"><span class="food-name">'+esc(it[0])+"</span>"+
+      '<span class="food-price">'+esc(it[2])+"</span></div>"+
+      '<div class="food-desc">'+esc(it[1])+"</div>"+nav+"</div>";
+  }).join("");
+  return '<div class="food"><div class="food-divider"><h3>附近吃的（約台幣 500 以下）</h3></div>'+
+    (f.note?'<p class="food-note">'+f.note+"</p>":"")+
+    '<div class="food-list">'+items+"</div></div>";
+}
+
 var dayPanels=document.getElementById("dayPanels");
 DAYS.forEach(function(day){
   var items=day.items.map(function(it,idx){
@@ -830,7 +918,8 @@ DAYS.forEach(function(day){
   sec.innerHTML=
     '<div class="panel-head"><h2>'+day.md+"（"+day.wd+"）"+day.d+"・"+esc(day.title)+"</h2></div>"+
     stayHtml(day)+
-    '<div class="timeline">'+items+"</div>";
+    '<div class="timeline">'+items+"</div>"+
+    foodHtml(day);
   dayPanels.appendChild(sec);
 });
 
