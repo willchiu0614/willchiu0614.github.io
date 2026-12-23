@@ -119,7 +119,7 @@ dl.kv dd{margin:0}
 .bar-track{background:var(--panel2);border:1px solid var(--line);border-radius:999px;height:14px;overflow:hidden}
 .bar-fill{height:100%;border-radius:999px;background:var(--accent)}
 .bar-fill.c2{background:#1d9fd6}.bar-fill.c3{background:#2c7ea6}
-.bar-fill.c4{background:#4a6b80}.bar-fill.c5{background:#33505f}
+.bar-fill.c4{background:#4a6b80}.bar-fill.c5{background:#33505f}.bar-fill.c6{background:#57b6dd}
 .exp{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
 .exp-row{display:grid;grid-template-columns:1.5fr .75fr .9fr .85fr 1.1fr;gap:12px;
   padding:11px 16px;border-top:1px solid var(--line);align-items:baseline;font-size:.94rem}
@@ -548,7 +548,7 @@ ul.guide li::marker{color:var(--accent)}
       <h3>國泰航空來回機票</h3>
       <p class="meta">經濟客艙「輕便」・分兩筆訂票（2 人＋4 人，共 6 人）・皆已付款・航班時間以已訂機票為準</p>
       <div class="flight"><span class="no">CX531</span><span class="path">12/23 桃園 TPE → 香港 HKG</span><span class="times">20:15 → 22:20</span><small>桃園第一航廈出發、香港第一航廈抵達・飛行 2 小時 5 分・Airbus A330-300</small></div>
-      <div class="flight"><span class="no">CX101</span><span class="path">12/23 香港 HKG → 雪梨 SYD</span><span class="times">23:55 → 13:00<sup>+1</sup></span><small>轉機 1 小時 35 分・飛行 9 小時 5 分・Airbus A350-900</small></div>
+      <div class="flight"><span class="no">CX101</span><span class="path">12/24 香港 HKG → 雪梨 SYD</span><span class="times">00:55 → 13:00</span><small>轉機 2 小時 35 分・飛行 9 小時 5 分・Airbus A350-900</small></div>
       <div class="flight"><span class="no">CX138</span><span class="path">1/2 雪梨 SYD → 香港 HKG</span><span class="times">22:20 → 04:25<sup>+1</sup></span><small>飛行 9 小時 5 分・Airbus A350-900</small></div>
       <div class="flight"><span class="no">CX488</span><span class="path">1/3 香港 HKG → 桃園 TPE</span><span class="times">08:00 → 09:45</span><small>轉機 3 小時 35 分・飛行 1 小時 45 分・Airbus A330-300</small></div>
     </article>
@@ -572,7 +572,7 @@ ul.guide li::marker{color:var(--accent)}
       <dl class="kv">
         <dt>地址</dt><dd>28 Jellicoe St, Werribee VIC 3030</dd>
         <dt>設備</dt><dd>有廚房（依行程表註記）</dd>
-        <dt>金額</dt><dd>NT$18,264・花費表標示未付款</dd>
+        <dt>金額</dt><dd>NT$18,264・已付款</dd>
         <dt>取消</dt><dd>12/21 前可以取消，請注意 Airbnb 訊息</dd>
       </dl>
       <div class="navs"><a class="navlink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=28%20Jellicoe%20St%2C%20Werribee%20VIC%203030">導航到墨爾本住宿 ↗</a></div>
@@ -623,18 +623,19 @@ ul.guide li::marker{color:var(--accent)}
   </section>
 
   <section class="panel" id="panel-expenses" role="tabpanel">
-    <div class="panel-head"><h2>花費</h2><p>已訂項目合計 NT$274,885・每人約 NT$45,814（6 人分攤）</p></div>
+    <div class="panel-head"><h2>花費</h2><p>已填項目合計 NT$300,889・每人約 NT$50,148（6 人分攤）</p></div>
     <div class="card">
       <div class="bars" aria-label="花費分類比例">
         <div class="bar-row"><span>機票</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="amt">NT$182,484</span></div>
         <div class="bar-row"><span>住宿</span><div class="bar-track"><div class="bar-fill c2" style="width:37%"></div></div><span class="amt">NT$67,878</span></div>
+        <div class="bar-row"><span>澳幣</span><div class="bar-track"><div class="bar-fill c6" style="width:14%"></div></div><span class="amt">NT$26,004</span></div>
         <div class="bar-row"><span>租車</span><div class="bar-track"><div class="bar-fill c3" style="width:8%"></div></div><span class="amt">NT$14,478</span></div>
         <div class="bar-row"><span>門票</span><div class="bar-track"><div class="bar-fill c4" style="width:5%"></div></div><span class="amt">NT$9,045</span></div>
         <div class="bar-row"><span>國際駕照</span><div class="bar-track"><div class="bar-fill c5" style="width:2%"></div></div><span class="amt">NT$1,000</span></div>
       </div>
     </div>
     <div class="exp" id="expTable"></div>
-    <p class="note">住宿的分攤金額為「每人每晚」；總和未含簽證、網卡（花費表尚未填金額）與當地餐飲、油錢等支出。</p>
+    <p class="note">住宿的分攤金額為「每人每晚」；總和含澳幣 NT$26,004 一列，未含簽證、網卡（花費表尚未填金額），當地餐飲、油錢等支出另計。</p>
   </section>
 
   <section class="panel" id="panel-notes" role="tabpanel">
@@ -693,8 +694,8 @@ ul.guide li::marker{color:var(--accent)}
 var DAYS = [
  {date:"2026-12-23", md:"12/23", wd:"三", d:"出發日", short:"出發", title:"桃園 → 香港 → 雪梨", items:[
    ["18:15","抵達桃園機場","起飛前兩小時"],
-   ["20:15","CX531 桃園 → 香港","22:20 抵達香港，轉機 1 小時 35 分"],
-   ["23:55","CX101 香港 → 雪梨","12/24 13:00 抵達雪梨","done:已訂機票"]
+   ["20:15","CX531 桃園 → 香港","22:20 抵達香港，轉機 2 小時 35 分"],
+   ["12/24 00:55","CX101 香港 → 雪梨","13:00 抵達雪梨","done:已訂機票"]
  ], stay:["flightOut"]},
  {date:"2026-12-24", md:"12/24", wd:"四", d:"D1", short:"抵達雪梨", title:"抵達雪梨・港灣散步", items:[
    ["13:00","抵達雪梨，前往住宿 check in","CX101"],
@@ -778,11 +779,12 @@ var EXPENSES = [
  ["機票來回（2 人）","59,904","人均 29,952","台新","paid:已付款",""],
  ["機票來回（4 人）","122,580","人均 30,645","台新 flygo","paid:已付款",""],
  ["住宿 Sydney Central YHA・12/24–12/26","12,893","每人每晚約 1,074","台新 flygo","paid:已付款","不可退款"],
- ["住宿墨爾本・12/26–12/30","18,264","每人每晚 761","台新","unpaid:未付款","12/21 前可取消・注意 Airbnb 訊息"],
+ ["住宿墨爾本・12/26–12/30","18,264","每人每晚 761","台新","paid:已付款","12/21 前可取消・注意 Airbnb 訊息"],
  ["住宿 Silkari 飯店・12/30–1/2","36,721","每人每晚約 2,040","台新 flygo","paid:已付款","不可退款"],
  ["租車・12/26–12/30","14,478","人均 2,413","星展","paid:已付款","帶信用卡・12/30 18:00 前 Mascot 還車，提前還車退費取車時確認"],
  ["門票・菲利浦島／火車","9,045","人均 1,508","台新玫瑰","paid:已付款","不可退款"],
  ["國際駕照","1,000","—","—","blank:—",""],
+ ["澳幣","26,004","人均 4,334","—","blank:—",""],
  ["簽證","未填","—","—","blank:未填",""],
  ["網卡","未填","—","—","blank:未填",""]
 ];
@@ -855,7 +857,7 @@ var STAYS={
    detail:"35 Levey St, Wolli Creek NSW 2205・12/30 14:00 入住（最晚 00:00）→ 1/2 10:00 退房（3 晚）・有早餐・Standard King Room＋Superior Family Room",
    nav:["Silkari 飯店","Silkari Urban CKS Sydney Airport Hotel, 35 Levey St, Wolli Creek NSW 2205"]},
  flightOut:{name:"夜宿機上",
-   detail:"CX101 香港 → 雪梨・12/24 13:00 抵達雪梨後前往 Sydney Central YHA check in"},
+   detail:"CX101 12/24 00:55 香港出發 → 13:00 抵達雪梨，前往 Sydney Central YHA check in"},
  flightBack:{name:"夜宿機上",
    detail:"CX138 雪梨 → 香港・1/3 04:25 抵達香港，轉 CX488 回桃園"},
  none:{name:"無住宿",detail:"09:45 抵達桃園，旅程結束"}
@@ -919,7 +921,7 @@ var FOOD_SPOTS={
 "2026-12-23|抵達桃園機場":{note:"出發日簡單吃，機上也有餐，把預算留給澳洲。",items:[
  ["桃園機場美食街","出境前吃飽一點，牛肉麵、滷肉飯等台式餐點","約 NT$200–400","航廈內步行約 5–10 分鐘","Taiwan Taoyuan International Airport"],
  ["桃園機場便利商店","飯糰、三明治、咖啡，趕時間墊肚子","約 NT$80–180","航廈內步行約 3–8 分鐘","Taiwan Taoyuan International Airport"]]},
-"2026-12-23|CX101 香港 → 雪梨":{note:"轉機 1 小時 35 分，時間夠再買，趕的話直接登機。",items:[
+"2026-12-23|CX101 香港 → 雪梨":{note:"轉機 2 小時 35 分，時間夠吃一餐再登機。",items:[
  ["香港機場美食街","港式點心、粥麵、燒味飯","約 NT$250–450","轉機區內步行約 5–10 分鐘","Hong Kong International Airport"],
  ["香港機場便利商店","麵包、飲料、零食帶上機","約 NT$100–250","轉機區內步行約 3–8 分鐘","Hong Kong International Airport"]]},
 "2026-12-24|抵達雪梨，前往住宿 check in":{note:"歌劇院、Circular Quay 一帶是觀光價，回 Central／Haymarket 附近吃便宜很多；<b>今晚記得採買 12/25 的食材</b>。",items:[
@@ -1237,10 +1239,10 @@ EXPENSES.forEach(function(r){
     '<span class="only-desktop sub">'+esc(r[5])+"</span>"+
     '<span class="only-mobile"><span class="pill '+pill[0]+'">'+esc(pill[1])+"</span> "+esc(meta)+"</span></div>";
 });
-rows+='<div class="exp-row total"><span>總和（已填項目）</span><span class="num">274,885</span>'+
-  '<span class="only-desktop">每人約 45,814</span><span class="only-desktop"></span>'+
-  '<span class="only-desktop sub">未含簽證、網卡與當地花費</span>'+
-  '<span class="only-mobile">每人約 45,814・未含簽證、網卡與當地花費</span></div>';
+rows+='<div class="exp-row total"><span>總和（已填項目）</span><span class="num">300,889</span>'+
+  '<span class="only-desktop">每人約 50,148</span><span class="only-desktop"></span>'+
+  '<span class="only-desktop sub">含澳幣・未含簽證、網卡</span>'+
+  '<span class="only-mobile">每人約 50,148・含澳幣・未含簽證、網卡</span></div>';
 exp.innerHTML=rows;
 
 var cd=document.getElementById("countdown");
