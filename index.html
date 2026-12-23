@@ -213,6 +213,9 @@ ul.guide li::marker{color:var(--accent)}
 .food-price{flex:0 0 auto;color:var(--accent);font-weight:900;font-size:.88rem;
   font-variant-numeric:tabular-nums;text-align:right}
 .food-desc{color:var(--muted);font-size:.89rem;margin-top:2px}
+.rest-card{margin-top:12px}
+.rest-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rest-row .navlink{flex:0 0 auto}
 .food-dist{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:6px}
 .food-dist span{color:var(--ink);font-size:.86rem}
 .food-dist .navlink{flex:0 0 auto}
@@ -697,7 +700,8 @@ var DAYS = [
    ["13:00","抵達雪梨，前往住宿 check in","CX101"],
    ["下午","雪梨歌劇院","不入場，外觀拍照","free:不用門票"],
    ["","港灣大橋、麥奎里夫人石椅","","free:不用門票"],
-   ["晚上","採買食物","晚上去 Town Hall 的 Woolworths，聖誕夜延長營業，不用趕傍晚；12/25 超市全關，隔天食材一次買齊"]
+   ["晚上","採買食物","晚上去 Town Hall 的 Woolworths，聖誕夜延長營業，不用趕傍晚；12/25 超市全關，隔天食材一次買齊"],
+   ["20:00","Macelleria Newtown","晚餐・周杰倫推薦牛排"]
  ], stay:["sydneyYha",1]},
  {date:"2026-12-25", md:"12/25", wd:"五", d:"D2", short:"藍山", title:"聖誕節・藍山一日遊", items:[
    ["07:24","藍山國家公園、三姊妹岩石","火車改版週六班表：建議 Central 07:24 → Katoomba 約 09:25，686 巴士約 09:40 → Echo Point 約 09:48；回程 Katoomba 15:22 或 16:22 → Central 約 17:17／18:17。假日 Opal 上限 AUD 9.65；12/24 晚用 Trip Planner 再確認班次","free:不用門票"],
@@ -753,7 +757,7 @@ var DAYS = [
  ], stay:["silkari",2]},
  {date:"2027-01-01", md:"1/1", wd:"五", d:"D9", short:"元旦海灘", title:"元旦・海灘與魚市場", items:[
    ["","邦代海灘","","free:不用門票"],
-   ["","Sydney Fish Market",""],
+   ["","Sydney Fish Market","龍蝦、鮭魚、海鮮"],
    ["","雪梨大學","","free:不用門票"]
  ], stay:["silkari",3]},
  {date:"2027-01-02", md:"1/2", wd:"六", d:"D10", short:"返程", title:"動物園・雪梨塔・返程", items:[
@@ -791,6 +795,7 @@ var NAV={
  "抵達雪梨，前往住宿 check in":[["雪梨機場","Sydney Airport"],["Sydney Central YHA","Sydney Central YHA, 11 Rawson Place, Sydney NSW 2000"]],
  "雪梨歌劇院":[["雪梨歌劇院","Sydney Opera House"]],
  "港灣大橋、麥奎里夫人石椅":[["港灣大橋","Sydney Harbour Bridge"],["麥奎里夫人石椅","Mrs Macquarie's Chair, Sydney"]],
+ "Macelleria Newtown":[["Macelleria Newtown","Macelleria Newtown, Sydney NSW"]],
  "藍山國家公園、三姊妹岩石":[["藍山國家公園","Blue Mountains National Park"],["三姊妹岩石","Three Sisters, Katoomba NSW"]],
  "聖母主教座堂":[["聖母主教座堂","St Mary's Cathedral, Sydney"]],
  "達令港夜景":[["達令港","Darling Harbour, Sydney"]],
@@ -1103,6 +1108,45 @@ function spotFoodHtml(day,title){
       '<ul class="spot-food-list">'+items+"</ul>":"")+"</div>";
 }
 
+// 餐廳口袋名單（來源試算表更新）：key 為日期，items 為 [店名, 餐點／備註, 導航搜尋字串]
+var RESTAURANTS={
+"2026-12-24":{title:"雪梨餐廳口袋名單",note:"在雪梨期間（12/24–12/26、12/30–1/2）想吃時從這裡挑；Macelleria Newtown 已排 12/24 20:00，Sydney Fish Market 已排 1/1。",items:[
+ ["Macelleria Newtown","杰倫推薦牛排（已排 12/24 20:00）","Macelleria Newtown, Sydney NSW"],
+ ["Betty's Burgers","漢堡","Betty's Burgers, Sydney NSW"],
+ ["Oporto Surry Hills","烤雞","Oporto Surry Hills, Sydney NSW"],
+ ["Pancakes on the Rocks Darling Square","鬆餅","Pancakes on the Rocks Darling Square, Sydney NSW"],
+ ["Sydney Fish Market","龍蝦、鮭魚、海鮮（已排 1/1）","Sydney Fish Market, 1 Bridge Road, Glebe NSW"],
+ ["Black Star Pastry Sydney CBD","草莓西瓜蛋糕","Black Star Pastry Sydney CBD, Sydney NSW"],
+ ["Bar Totti's","義式餐廳","Bar Totti's, Sydney NSW"],
+ ["Shuk The Rocks","早午餐","Shuk The Rocks, Sydney NSW"]]},
+"2026-12-27":{title:"墨爾本餐廳口袋名單",note:"12/27 市區日為主；12/28 普芬比利結束後若回市區，也可從這裡挑。",items:[
+ ["Monforte Viennoiserie","蜂蜜海鹽可頌","Monforte Viennoiserie, Melbourne VIC"],
+ ["Max on Hardware","袋鼠肉","Max on Hardware, Melbourne VIC"],
+ ["ONA Coffee | Cafe Brunswick","咖啡店","ONA Coffee Cafe Brunswick, Melbourne VIC"],
+ ["Lune Croissanterie","可頌","Lune Croissanterie, Melbourne VIC"],
+ ["CAFE ANDIAMO","ROSE愛店 早午餐、咖啡","Cafe Andiamo, Melbourne VIC"],
+ ["Higher Ground","舊發電廠改造的咖啡廳","Higher Ground, Melbourne VIC"],
+ ["Leonardo's Pizza Palace","披薩","Leonardo's Pizza Palace, Melbourne VIC"],
+ ["Tipo 00","義式餐廳","Tipo 00, Melbourne VIC"],
+ ["Pho Thin Australia (Pho Thin 13 Lo Duc Melbourne)","越南河粉","Pho Thin Australia, Melbourne VIC"],
+ ["Mr Ramen San","日式拉麵","Mr Ramen San, Melbourne VIC"]]}
+};
+function restaurantHtml(day){
+  var r=RESTAURANTS[day.date];
+  if(!r) return "";
+  var items=r.items.map(function(it){
+    return '<li class="spot-food-item"><div class="rest-row"><div>'+
+      '<span class="food-name">'+esc(it[0])+"</span>"+
+      '<div class="food-desc">'+esc(it[1])+"</div></div>"+
+      '<a class="navlink" href="https://www.google.com/maps/dir/?api=1&destination='+
+      encodeURIComponent(it[2])+'" target="_blank" rel="noopener" aria-label="導航到'+
+      esc(it[0])+'">導航 ↗</a></div></li>';
+  }).join("");
+  return '<article class="card rest-card"><h3>'+esc(r.title)+"</h3>"+
+    '<p class="meta">'+esc(r.note)+"</p>"+
+    '<ul class="spot-food-list">'+items+"</ul></article>";
+}
+
 var dayPanels=document.getElementById("dayPanels");
 DAYS.forEach(function(day){
   var renderItems=function(list,cls){
@@ -1124,7 +1168,7 @@ DAYS.forEach(function(day){
     '<div class="panel-head"><h2>'+day.md+"（"+day.wd+"）"+day.d+"・"+esc(day.title)+"</h2></div>"+
     weatherHtml(day)+
     stayHtml(day)+
-    '<div class="timeline">'+items+"</div>";
+    '<div class="timeline">'+items+"</div>"+restaurantHtml(day);
   dayPanels.appendChild(sec);
 });
 
