@@ -66,6 +66,14 @@ main{padding:20px 0 44px}
 .stay-detail{color:var(--muted);font-size:.9rem;margin-top:2px}
 .stay-note{color:var(--warn);font-size:.85rem;margin-top:4px}
 .stay .navlink{flex:0 0 auto;padding:8px 16px;min-height:38px;font-size:.9rem}
+.day-weather{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;
+  background:var(--accent-soft);border:1px solid rgba(56,189,248,.35);
+  border-radius:10px;padding:9px 14px;margin-bottom:10px;font-size:.92rem;
+  font-variant-numeric:tabular-nums}
+.day-weather .dw-place{font-weight:900;color:var(--accent)}
+.day-weather .dw-sun{color:var(--muted)}
+.day-weather .dw-sun b{color:var(--ink);font-weight:700}
+.day-weather .dw-src{flex-basis:100%;font-size:.76rem;color:var(--faint)}
 .timeline{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 22px}
 .tl-item{position:relative;background:var(--panel2);border:1px solid var(--line);
   border-radius:10px;padding:11px 14px;margin-bottom:10px}
@@ -240,6 +248,7 @@ ul.guide li::marker{color:var(--accent)}
   .panel-head h2{font-size:1.05rem}
   .panel-head p{font-size:.85rem}
   [id^="panel-day-"] .panel-head{display:none}
+  .day-weather{padding:8px 12px;margin-bottom:8px;font-size:.88rem;gap:2px 11px}
   .stay{margin-bottom:10px;border-radius:10px;padding:11px 12px;gap:10px}
   .stay .k{font-size:.76rem}
   .stay-name{font-size:.96rem;line-height:1.45}
@@ -656,7 +665,7 @@ ul.guide li::marker{color:var(--accent)}
       <h3>生活習慣</h3>
       <ul class="guide">
         <li><b>插座是 Type I 三腳斜插</b>，跟台灣不一樣，要帶轉接頭；電壓 240V，手機充電器通常沒問題。</li>
-        <li><b>紫外線非常強</b>，陰天也會曬傷；12/29 大洋路預報 31°C，防曬、帽子、水帶足。</li>
+        <li><b>紫外線非常強</b>，陰天也會曬傷；12/29 大洋路預報約 38°C（12/23 查，遠期僅供參考），防曬、帽子、水帶足。</li>
         <li>海邊游泳<b>只能在紅黃旗之間</b>（救生員巡邏範圍），旗外離岸流很危險。</li>
         <li>火車、電車<b>上下車都要刷卡</b>（雪梨 Opal、墨爾本 myki），忘記刷出扣最高票價；墨爾本市中心有免費電車區，出了範圍就要刷。</li>
         <li>澳洲人很守排隊，<b>插隊是大忌</b>，夜排那天也是。</li>
@@ -846,6 +855,34 @@ var STAYS={
    detail:"CX138 雪梨 → 香港・1/3 04:25 抵達香港，轉 CX488 回桃園"},
  none:{name:"無住宿",detail:"09:45 抵達桃園，旅程結束"}
 };
+// 每日日出／日落與天氣（當日主要地點；夜宿機上以抵達地為準）
+// 2026-12-23 查 Open-Meteo 預報；12/29 起為遠期預報，溫度與降雨機率標「約」、僅供參考
+var WEATHER={
+ "2026-12-23":{place:"雪梨（12/24 抵達）",rise:"05:42",set:"20:06",cond:"陣雨",lo:15,hi:23,rain:100},
+ "2026-12-24":{place:"雪梨",rise:"05:42",set:"20:06",cond:"陣雨",lo:15,hi:23,rain:100},
+ "2026-12-25":{place:"藍山・Katoomba",rise:"05:47",set:"20:10",cond:"小雨",lo:8,hi:12,rain:77},
+ "2026-12-26":{place:"墨爾本・Werribee（抵達地）",rise:"05:58",set:"20:45",cond:"毛毛雨",lo:15,hi:20,rain:47},
+ "2026-12-27":{place:"墨爾本",rise:"05:58",set:"20:45",cond:"毛毛雨",lo:14,hi:22,rain:33},
+ "2026-12-28":{place:"Belgrave・Dandenong",rise:"05:56",set:"20:43",cond:"大致晴朗",lo:13,hi:28,rain:0},
+ "2026-12-29":{place:"大洋路・Port Campbell",rise:"06:04",set:"20:54",cond:"陰天・炎熱",lo:14,hi:38,rain:10,far:true},
+ "2026-12-30":{place:"雪梨（抵達地）",rise:"05:45",set:"20:08",cond:"毛毛雨",lo:19,hi:37,rain:54,far:true},
+ "2026-12-31":{place:"雪梨",rise:"05:46",set:"20:09",cond:"毛毛雨",lo:18,hi:21,rain:51,far:true},
+ "2027-01-01":{place:"雪梨",rise:"05:47",set:"20:09",cond:"毛毛雨",lo:18,hi:21,rain:56,far:true},
+ "2027-01-02":{place:"雪梨",rise:"05:48",set:"20:09",cond:"毛毛雨",lo:18,hi:22,rain:33,far:true,extra:"夜宿機上，1/3 抵達香港"},
+ "2027-01-03":{place:"桃園（抵達地）",rise:"06:39",set:"17:16",cond:"晴",lo:7,hi:16,rain:8,far:true}
+};
+function weatherHtml(day){
+  var w=WEATHER[day.date];
+  if(!w) return "";
+  var approx=w.far?"約":"";
+  return '<div class="day-weather" aria-label="'+esc(w.place)+'日出日落與天氣預報">'+
+    '<span class="dw-place">'+esc(w.place)+"</span>"+
+    '<span class="dw-sun">日出 <b>'+w.rise+"</b>・日落 <b>"+w.set+"</b></span>"+
+    "<span>"+esc(w.cond)+" "+approx+w.lo+"–"+w.hi+"°C・降雨機率 "+approx+w.rain+"%</span>"+
+    (w.extra?"<span>"+esc(w.extra)+"</span>":"")+
+    '<span class="dw-src">12/23 預報・Open-Meteo'+(w.far?"・遠期預報僅供參考":"")+"，預報會變，出發前再確認</span>"+
+    "</div>";
+}
 function stayHtml(day){
   var s=STAYS[day.stay[0]], night=day.stay[1];
   var nav=s.nav?'<a class="navlink" href="https://www.google.com/maps/dir/?api=1&destination='+
@@ -1085,6 +1122,7 @@ DAYS.forEach(function(day){
   sec.className="panel"; sec.id="panel-day-"+day.date; sec.setAttribute("role","tabpanel");
   sec.innerHTML=
     '<div class="panel-head"><h2>'+day.md+"（"+day.wd+"）"+day.d+"・"+esc(day.title)+"</h2></div>"+
+    weatherHtml(day)+
     stayHtml(day)+
     '<div class="timeline">'+items+"</div>";
   dayPanels.appendChild(sec);
